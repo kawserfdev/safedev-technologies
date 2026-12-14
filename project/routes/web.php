@@ -244,6 +244,8 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth:admin', 'admin.otp']],
     Route::get('frontend-theme', [\App\Http\Controllers\Admin\FrontendThemeController::class, 'edit'])->name('admin.frontend-theme.edit');
     Route::post('frontend-theme', [\App\Http\Controllers\Admin\FrontendThemeController::class, 'update'])->name('admin.frontend-theme.update');
     Route::post('frontend-theme/reset', [\App\Http\Controllers\Admin\FrontendThemeController::class, 'reset'])->name('admin.frontend-theme.reset');
+
+    Route::get('route-guide', [\App\Http\Controllers\Admin\RouteGuideController::class, 'index'])->name('admin.route-guide.index');
     
 
 });

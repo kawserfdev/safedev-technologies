@@ -239,6 +239,7 @@ class DashboardController extends Controller
             $add('admin.payments.app-qr', 'fas fa-qrcode', __('App QR Login'));
             $add('admin.payments.sms-logs', 'fas fa-sms', __('Payment SMS Logs'));
             $add('admin.inqord-home.edit', 'fas fa-home', 'হোমপেজ ডিজাইন');
+            $add('admin.route-guide.index', 'fas fa-route', 'রাউট ও পেজ গাইড');
             $add('admin.about.edit', 'fas fa-address-card', __('Edit About Section'));
             $add('admin.counter.index', 'fas fa-sort-numeric-up', __('Counter Section'), number_format($s['counters']) . ' ' . __('counters'));
             $add('admin.pricing.index', 'fas fa-tags', __('All Pricing Plans'), number_format($s['pricing']) . ' ' . __('plans'));

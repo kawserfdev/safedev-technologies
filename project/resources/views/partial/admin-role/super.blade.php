@@ -259,6 +259,9 @@
         <li>
             <a href="{{ route('admin.frontend-theme.edit') }}"><span><i class="fas fa-palette"></i> অন্যান্য পেজের রং</span></a>
         </li>
+        <li>
+            <a href="{{ route('admin.route-guide.index') }}"><span><i class="fas fa-route"></i> রাউট ও পেজ গাইড</span></a>
+        </li>
     </ul>
 </li>
 

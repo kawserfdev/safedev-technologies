@@ -31,9 +31,9 @@
 }
 
 .fe-nav a.is-active {
-    background: linear-gradient(135deg, #eef2ff, #dbeafe);
-    color: #4338ca !important;
-    border-color: #c7d2fe;
+    background: #fec418;
+    color: #1e1e1e !important;
+    border-color: #e5ab00;
 }
 
 .fe-nav a i { font-size: 0.82rem; }

@@ -49,6 +49,7 @@
         @foreach ($schema as $key => $sec)
             <a href="{{ route('admin.inqord-home.edit', $key) }}" class="{{ $key === $section ? 'active' : '' }}">{{ $sec['title'] }}</a>
         @endforeach
+        <a href="{{ route('admin.route-guide.index') }}" style="background:#1e1e1e;color:#fec418">রাউট ও পেজ গাইড</a>
         <a href="{{ url('/') }}" target="_blank" style="background:#198754;color:#fff">সাইট দেখুন ↗</a>
     </div>
 

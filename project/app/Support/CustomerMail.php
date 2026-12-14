@@ -221,7 +221,7 @@ class CustomerMail
 
         $gs = DB::table('generalsettings')->first();
         $brand = [
-            'name'  => $gs->title ?? config('app.name', 'safedev-technologies'),
+            'name'  => $gs->title ?? config('app.name', 'SafeDev Technologies'),
             'url'   => rtrim(url('/'), '/'),
             'logo'  => null,
             'phone' => null,

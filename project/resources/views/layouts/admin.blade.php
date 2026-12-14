@@ -11,7 +11,7 @@
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 		<!-- Title -->
-		<title>{{__('এডমিন প্যানেল')}} - {{ $gs->title ?? 'safedev-technologies' }}</title>
+		<title>{{__('এডমিন প্যানেল')}} - {{ $gs->title ?? 'SafeDev Technologies' }}</title>
 		<!-- favicon -->
 		<link rel="shortcut icon" href="{{$gs->favicon ? asset_image('assets/images/'.$gs->favicon) : asset_image('assets/images/safedev-favicon.png')}}" type="image/x-icon">
 		<!-- Bootstrap -->

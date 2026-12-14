@@ -7,6 +7,7 @@
         ['route' => 'admin.pricing.index', 'label' => __('Pricing'), 'icon' => 'fas fa-tags'],
         ['route' => 'social.link.index', 'label' => __('Social'), 'icon' => 'fas fa-share-alt'],
         ['route' => 'admin.frontend-theme.edit', 'label' => 'অন্যান্য পেজের রং', 'icon' => 'fas fa-palette'],
+        ['route' => 'admin.route-guide.index', 'label' => 'রাউট ও পেজ গাইড', 'icon' => 'fas fa-route'],
     ];
 @endphp
 <nav class="fe-nav" aria-label="{{ __('Frontend Setup Navigation') }}">
