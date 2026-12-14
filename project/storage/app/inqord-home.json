@@ -1,0 +1,289 @@
+{
+    "general": {
+        "site_title": "safedev-technologies",
+        "meta_description": "safedev-technologies - IT Solutions, Software Development & Cybersecurity",
+        "meta_keywords": "safedev-technologies, IT solutions, software company website, web development, cybersecurity, IT services",
+        "logo": "uploads/safedev-logo.png",
+        "footer_logo": "uploads/safedev-logo.png",
+        "favicon": "uploads/safedev-favicon.png",
+        "logo_height": "",
+        "logo_height_mobile": "",
+        "footer_logo_height": "",
+        "color_skin": "#fec418",
+        "color_dark": "#1e1e1e",
+        "color_grey": "#f7f5ef",
+        "show_topbar": "1",
+        "email": "info@surokkhait.com",
+        "address_short": "House: Munshi Bari,Beside Nayar Hat High School,Borobari,Lalmonir Hat",
+        "phone": "+8809697775391",
+        "phone_link": "+8809697775391",
+        "socials": [
+            {
+                "icon": "flaticon-facebook",
+                "footer_icon": "fa fa-facebook",
+                "link": "https://web.facebook.com/surokkhait"
+            },
+            {
+                "icon": "flaticon-instagram",
+                "footer_icon": "fa fa-instagram",
+                "link": "https://web.facebook.com/surokkhait"
+            },
+            {
+                "icon": "flaticon-twitter",
+                "footer_icon": "flaticon-twitter",
+                "link": "https://web.facebook.com/surokkhait"
+            },
+            {
+                "icon": "ti-pinterest",
+                "footer_icon": "ti-pinterest",
+                "link": "https://web.facebook.com/surokkhait"
+            }
+        ],
+        "quote_button": "Get a Quote",
+        "show_language": "1",
+        "show_live_chat": "1",
+        "tab_home": "Home",
+        "tab_about": "About",
+        "tab_services": "Services",
+        "tab_work": "Work",
+        "tab_contact": "Contact"
+    },
+    "hero": {
+        "enabled": "1",
+        "slides": [
+            {
+                "image": "uploads/slider-team.jpg",
+                "subtitle": "Software & IT Solutions",
+                "title": "Smart [software] that\ngrows your business",
+                "button_text": "Get a free consultation",
+                "button_link": "/freeconsultant",
+                "text": "Custom software, websites and mobile apps built by a dedicated team, so you can focus on running your business.",
+                "button2_text": "Our services",
+                "button2_link": "/service",
+                "mobile_image": "uploads/slider-team-mobile.jpg"
+            },
+            {
+                "image": "uploads/slider-security.jpg",
+                "subtitle": "Your Digital Security Partner",
+                "title": "Keep your business data\n[safe & secure] 24/7",
+                "button_text": "Secure my business",
+                "button_link": "/contact",
+                "text": "Network security, data backup and round-the-clock monitoring that protect your business from cyber threats.",
+                "button2_text": "Learn more",
+                "button2_link": "/service",
+                "mobile_image": "uploads/slider-security-mobile.jpg"
+            },
+            {
+                "image": "uploads/slider-webdesign.jpg",
+                "subtitle": "Web & App Design",
+                "title": "Websites & apps that\nwin [more customers]",
+                "button_text": "View our work",
+                "button_link": "/portfolio",
+                "text": "Modern, fast and mobile-friendly websites and apps that turn your visitors into loyal, paying customers.",
+                "button2_text": "See pricing",
+                "button2_link": "/priceing",
+                "mobile_image": "uploads/slider-webdesign-mobile.jpg"
+            }
+        ]
+    },
+    "menu": {
+        "items": [
+            {
+                "label": "Home",
+                "url": "/",
+                "submenu": ""
+            },
+            {
+                "label": "About",
+                "url": "/about",
+                "submenu": "About Us | /about\nOur Services | /service\nWebsite Packages | /priceing\nOur Team | /team\nPortfolio | /portfolio"
+            },
+            {
+                "label": "Domain",
+                "url": "/domain-search",
+                "submenu": ""
+            },
+            {
+                "label": "Hosting",
+                "url": "/hosting/Shared",
+                "submenu": "Shared Hosting | /hosting/Shared\nReseller Hosting | /hosting/Reseller\nVPS Hosting | /hosting/VPS"
+            },
+            {
+                "label": "Themes",
+                "url": "/themes",
+                "submenu": ""
+            },
+            {
+                "label": "Courses",
+                "url": "/courses",
+                "submenu": ""
+            },
+            {
+                "label": "Contact",
+                "url": "/contact",
+                "submenu": ""
+            }
+        ],
+        "mega_image": "images/menu_banner.png",
+        "mega_title": "Reliable and Trustworthy\nIT consulting for you.",
+        "mega_button": "contact us",
+        "mega_link": "/contact"
+    },
+    "footer": {
+        "newsletter_pre": "Get exclusive updates",
+        "newsletter_title": "Sign up to receive our newsletter",
+        "newsletter_placeholder": "Email addess..",
+        "newsletter_button": "Get started",
+        "about": "Looking for a modern website, promotional video, or rock-solid cyber security? Look no further! safedev-technologies brings you complete, cutting-edge solutions to grow and protect your business online.",
+        "col1_title": "Our solutions",
+        "col1_links": "Cloud solutions | /service\nCyber security | /service\nData security | /service\nData security | /service\nNetwork security | /service\nSecure data backup | /service\nData migration | /service",
+        "col2_title": "Community",
+        "col2_links": "Company profile | /about\nHelp center | /contact\nProjects | /portfolio\nPlans and pricing | /priceing\nLatest blogs | #",
+        "address_title": "Address",
+        "address": "House#09, Road#08, South Gazirchat, Ashulia, Savar,Dhaka, Bangladesh",
+        "hours_title": "Opening hours",
+        "hours": "Week days | 11.00  Am- 05:00 PM\nSaturday | 11.00 Am - 05:00 PM",
+        "copyright_before": "Copyright © 2020-2026",
+        "copyright_name": "safedev-technologies",
+        "copyright_link": "https://surokkhait.com/",
+        "copyright_after": ". All rights reserved.",
+        "legal_links": "Term & Conditions | #\nPrivacy | #\nLegal | #"
+    },
+    "testimonials": {
+        "enabled": "1",
+        "subtitle": "Testimonial",
+        "title": "See what our\n[customers] are saying",
+        "text": "Working with this team completely transformed our digital presence. Their attention to detail, fast delivery, and reliable support exceeded every expectation we had from start to finish.",
+        "review_logo": "images/review-logo.png",
+        "rating_image": "images/rating.png",
+        "score": "Trust score 4.5",
+        "items": [
+            {
+                "quote": "\"Choosing safedev-technologies was the best decision for our growth. Their expertise and personalized approach truly exceeded all our expectations.\"",
+                "name": "Hardin smith",
+                "role": "Product manager",
+                "photo": "images/testimonial/testimonial02.jpg"
+            },
+            {
+                "quote": "\"Partnering with safedev-technologies completely transformed our online presence. Their innovative solutions and dedicated support helped us scale much faster.\"",
+                "name": "Issabella Roberts",
+                "role": "IT technical",
+                "photo": "images/testimonial/testimonial01.jpg"
+            },
+            {
+                "quote": "\"Hiring safedev-technologies was a total game-changer for our business. Their attention to detail and reliable service set them apart.\"",
+                "name": "Denial richard",
+                "role": "CEO of themetechmount",
+                "photo": "images/testimonial/testimonial03.jpg"
+            }
+        ]
+    },
+    "process": {
+        "enabled": "1",
+        "subtitle": "Working process",
+        "title": "Explore our best\nproven work [procedure]",
+        "text": "Our creative team designs modern, user-friendly interfaces and interactive prototypes that align perfectly with your brand identity and user needs.",
+        "button_text": "Explore more",
+        "button_link": "/contact",
+        "steps": [
+            {
+                "image": "images/single-img-6.jpg",
+                "title": "Assessment and Planning",
+                "text": "In this initial step, the focus is on\nunderstanding the specific needs with"
+            },
+            {
+                "image": "images/single-img-7.jpg",
+                "title": "Solution and development",
+                "text": "With a plan in place, the development and\nimplementation process begins."
+            },
+            {
+                "image": "images/single-img-8.jpg",
+                "title": "Support and Optimization",
+                "text": "After the solution is deployed, ongoing are\nessential long-term success."
+            }
+        ],
+        "marquee": "Ready to collaborate?\nContact our SaaS startup team\nConnect with confidence"
+    },
+    "clients": {
+        "enabled": "1",
+        "verify_image": "images/verify.png",
+        "star_image": "images/star.png",
+        "review_title": "5000+ Client reviews",
+        "title": "Highly acclaimed company",
+        "text": "Trusted by businesses across industries, we are recognized for delivering secure, high-performing digital solutions with unmatched quality and dedicated customer support.",
+        "button_text": "Request an estimate",
+        "button_link": "/contact",
+        "brands_title": "Trusted by leading brands",
+        "logos": [
+            {
+                "image": "uploads/20261117_154420_capzxdvp.png",
+                "link": "#"
+            },
+            {
+                "image": "uploads/20261117_154420_noyyffhu.png",
+                "link": "#"
+            },
+            {
+                "image": "uploads/20261117_154420_tqqcexsa.png",
+                "link": "#"
+            },
+            {
+                "image": "uploads/20261117_154420_bjuiiho8.png",
+                "link": "#"
+            },
+            {
+                "image": "uploads/20261117_154420_n6pmomtg.png",
+                "link": "#"
+            },
+            {
+                "image": "uploads/20261117_154420_1gkgec3w.png",
+                "link": "#"
+            },
+            {
+                "image": "uploads/20261117_154420_4ijeoliz.png",
+                "link": "#"
+            },
+            {
+                "image": "uploads/20261117_154420_lglny125.png",
+                "link": "#"
+            }
+        ]
+    },
+    "about": {
+        "enabled": "1",
+        "features": [
+            {
+                "icon": "flaticon-personal-information",
+                "title": "Trusted services",
+                "text": "Providing trusted IT services with a proven track record of reliability."
+            },
+            {
+                "icon": "flaticon-user-groups",
+                "title": "Dedicated members",
+                "text": "Driven by a team of dedicated professionals committed."
+            },
+            {
+                "icon": "flaticon-expertise",
+                "title": "18+ Year experience",
+                "text": "Delivering reliable IT services backed by 18+ years of industry experience."
+            }
+        ],
+        "image": "images/single-img-5.jpg",
+        "subtitle": "About us",
+        "title": "Leading with [technology] delivering with trust.",
+        "text": "At safedev-technologies, we provide reliable web development, software, and cybersecurity services tailored to protect your data and accelerate your business growth.",
+        "points": [
+            {
+                "title": "Dedicated 24/7 support",
+                "text": "Round-the-clock technical assistance whenever you need."
+            },
+            {
+                "title": "Agile & fast working",
+                "text": "Rapid project execution with flexible, modern workflows."
+            }
+        ],
+        "call_title": "Call to ask any question:",
+        "call_phone": "09697775391",
+        "call_note": "Around-the-Clock service available"
+    }
+}

@@ -1,0 +1,46 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs, server leftovers & temporary debug scripts
+error_log
+*.log
+/backup.txt
+/rooted.txt
+/debug-check.php
+/project/_cb_*.php
+/project/_tmp_*.php
+
+# Environment & credentials
+.env
+.env.*
+!.env.example
+*.key
+*.jks
+*.keystore
+
+# Large binaries & compiled app packages
+*.apk
+/project/composer.phar
+
+# Dependencies & Laravel runtime caches
+/project/vendor/
+/project/node_modules/
+/project/public/hot
+/project/public/storage
+/project/storage/framework/views/*.php
+/project/bootstrap/cache/*.php
+
+# Runtime uploads & legacy server directories
+/home/
+/uploads/
+/project/uploads/
+
+# Agent / browser QA artifacts
+.playwright-mcp/
+.taste-skill/
+.impeccable/
