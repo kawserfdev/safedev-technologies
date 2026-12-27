@@ -7,7 +7,16 @@
       "excludeFiles": "{vendor/**,it-firm/**,home/**,uploads/**,assets/{inqord,admin,front,login,frontend}/**,project/{assets,public,tests}/**,project/storage/logs/**}"
     }
   },
+  "regions": ["sin1"],
   "routes": [
+    {
+      "src": "^/$",
+      "dest": "/api/index.php"
+    },
+    {
+      "src": "^/.*\\.php$",
+      "dest": "/api/index.php"
+    },
     {
       "handle": "filesystem"
     },
