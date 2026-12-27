@@ -11,7 +11,7 @@ namespace App\Classes;
 use App\{
     Models\Order,
     Models\EmailTemplate,
-    Models\Generalsettings
+    Models\GeneralSettings
 };
 use PDF;
 use PHPMailer\PHPMailer\PHPMailer;
@@ -26,7 +26,7 @@ class GeniusMailer
 
     public function __construct()
     {
-        $this->gs = Generalsettings::findOrFail(1);
+        $this->gs = GeneralSettings::findOrFail(1);
 
         $this->mail = new PHPMailer(true);
         $this->mail->CharSet = PHPMailer::CHARSET_UTF8;
