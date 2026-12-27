@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (!Schema::hasTable('licenses')) {
+            return;
+        }
+
         Schema::table('licenses', function (Blueprint $table) {
             // Client site root path (.env ফাইল লেখার জন্য)
             $table->string('site_path', 500)->nullable()->after('signature_key');

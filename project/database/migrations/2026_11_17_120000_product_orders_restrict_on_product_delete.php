@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (!Schema::hasTable('product_orders')) {
+            return;
+        }
+
         Schema::table('product_orders', function (Blueprint $table) {
             $table->dropForeign(['product_id']);
         });

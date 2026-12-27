@@ -15,10 +15,12 @@ return new class extends Migration
             return;
         }
 
-        try {
-            DB::statement('ALTER TABLE `generalsettings` ROW_FORMAT=DYNAMIC');
-        } catch (\Throwable $e) {
-            // ignore if already set or insufficient privilege
+        if (DB::connection()->getDriverName() === 'mysql') {
+            try {
+                DB::statement('ALTER TABLE `generalsettings` ROW_FORMAT=DYNAMIC');
+            } catch (\Throwable $e) {
+                // ignore if already set or insufficient privilege
+            }
         }
 
         $textColumns = [
@@ -64,7 +66,12 @@ return new class extends Migration
                 continue;
             }
             try {
-                DB::statement("ALTER TABLE `generalsettings` MODIFY `{$column}` TEXT NULL");
+                if (DB::connection()->getDriverName() === 'pgsql') {
+                    DB::statement('ALTER TABLE "generalsettings" ALTER COLUMN "' . $column . '" TYPE TEXT USING "' . $column . '"::text');
+                    DB::statement('ALTER TABLE "generalsettings" ALTER COLUMN "' . $column . '" DROP NOT NULL');
+                } else {
+                    DB::statement("ALTER TABLE `generalsettings` MODIFY `{$column}` TEXT NULL");
+                }
             } catch (\Throwable $e) {
                 // column type change may fail on some hosts; continue
             }

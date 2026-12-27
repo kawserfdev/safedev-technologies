@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (!Schema::hasTable('generalsettings')) {
+            return;
+        }
+
         Schema::table('generalsettings', function (Blueprint $table) {
             if (!Schema::hasColumn('generalsettings', 'payment_mode')) {
                 $table->string('payment_mode', 20)->default('manual');

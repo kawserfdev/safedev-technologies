@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (!Schema::hasTable('licenses')) {
+            return;
+        }
+
         Schema::table('licenses', function (Blueprint $table) {
             $table->string('signature_key', 64)->nullable()->after('license_key');
         });

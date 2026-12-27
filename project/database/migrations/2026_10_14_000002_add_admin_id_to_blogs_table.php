@@ -9,6 +9,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (!Schema::hasTable('admins')) {
+            return;
+        }
+
         if (! Schema::hasColumn('blogs', 'admin_id')) {
             Schema::table('blogs', function (Blueprint $table) {
                 $table->unsignedBigInteger('admin_id')->nullable()->after('id')->index();

@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (!Schema::hasTable('products')) {
+            return;
+        }
+
         Schema::table('products', function (Blueprint $table) {
             $table->string('google_drive_folder_id', 255)->nullable()->after('google_drive_file_id');
             $table->boolean('drive_folder_access_enabled')->default(false)->after('google_drive_folder_id');

@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (!Schema::hasTable('products')) {
+            return;
+        }
+
         Schema::table('products', function (Blueprint $table) {
             if (! Schema::hasColumn('products', 'price_2year')) {
                 $table->decimal('price_2year', 12, 2)->nullable()->after('price_yearly');

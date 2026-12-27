@@ -10,6 +10,10 @@ return new class extends Migration
 
     public function up(): void
     {
+        if (!Schema::hasTable('generalsettings')) {
+            return;
+        }
+
         Schema::table('generalsettings', function (Blueprint $table) {
             foreach (self::COLUMNS as $column) {
                 if (! Schema::hasColumn('generalsettings', $column)) {

@@ -64,13 +64,15 @@ return new class extends Migration
             }
         });
 
-        Schema::table('generalsettings', function (Blueprint $table) {
-            if (! Schema::hasColumn('generalsettings', 'spay_price_monthly')) {
+        if (Schema::hasTable('generalsettings')) {
+            Schema::table('generalsettings', function (Blueprint $table) {
+                if (! Schema::hasColumn('generalsettings', 'spay_price_monthly')) {
                 $table->decimal('spay_price_monthly', 10, 2)->default(200);
                 $table->decimal('spay_price_semiannual', 10, 2)->default(1100);
-                $table->decimal('spay_price_yearly', 10, 2)->default(2000);
-            }
-        });
+                    $table->decimal('spay_price_yearly', 10, 2)->default(2000);
+                }
+            });
+        }
     }
 
     public function down(): void

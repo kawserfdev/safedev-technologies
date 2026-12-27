@@ -9,6 +9,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (!Schema::hasTable('generalsettings')) {
+            return;
+        }
+
         Schema::table('generalsettings', function (Blueprint $table) {
             if (!Schema::hasColumn('generalsettings', 'nameserver1')) {
                 $table->string('nameserver1')->nullable();

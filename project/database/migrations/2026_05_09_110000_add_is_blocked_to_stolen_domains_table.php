@@ -8,6 +8,10 @@ class AddIsBlockedToStolenDomainsTable extends Migration
 {
     public function up()
     {
+        if (!Schema::hasTable('stolen_domains')) {
+            return;
+        }
+
         Schema::table('stolen_domains', function (Blueprint $table) {
             if (!Schema::hasColumn('stolen_domains', 'is_blocked')) {
                 $table->boolean('is_blocked')->default(false)->after('status')

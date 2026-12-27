@@ -48,6 +48,24 @@ return new class extends Migration
             return;
         }
 
+        if (DB::connection()->getDriverName() === 'pgsql') {
+            // PostgreSQL-এ row-size সমস্যা নেই; legacy কলাম সরাসরি drop করলেই একই ফল।
+            $dropExisting = array_values(array_intersect($existing, $drop));
+            Schema::table('generalsettings', function ($table) use ($dropExisting) {
+                $table->dropColumn($dropExisting);
+            });
+            foreach ($this->textColumnUpgrades() as $column) {
+                if (Schema::hasColumn('generalsettings', $column)) {
+                    try {
+                        DB::statement('ALTER TABLE "generalsettings" ALTER COLUMN "' . $column . '" TYPE TEXT USING "' . $column . '"::text');
+                    } catch (\Throwable $e) {
+                        // continue
+                    }
+                }
+            }
+            return;
+        }
+
         $list = implode(', ', array_map(fn (string $c) => '`' . $c . '`', $keep));
 
         DB::statement('SET FOREIGN_KEY_CHECKS=0');

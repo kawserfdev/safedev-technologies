@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (!Schema::hasTable('user_hostings')) {
+            return;
+        }
+
         Schema::table('user_hostings', function (Blueprint $table) {
             if (!Schema::hasColumn('user_hostings', 'suspended_at')) {
                 $table->timestamp('suspended_at')->nullable()->after('status')->comment('কখন সাস্পেন্ড হয়েছে (৭ দিন পর এক্সপায়ার)');
