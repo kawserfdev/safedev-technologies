@@ -53,7 +53,7 @@
       .prt-header-style-01 .site-branding #logo-img,
       .footer-logo img { border-radius: 10px; }
 
-      /* Contrast & brand polish for safedev-technologies gold (#fec418) + charcoal (#1e1e1e) */
+      /* Contrast & brand polish for SafeDev Technologies gold (#fec418) + charcoal (#1e1e1e) */
       .top_bar.prt-topbar-wrapper,
       .top_bar.prt-topbar-wrapper > .container-fluid { background-color: #141414 !important; background-image: none !important; color: #f5f5f5 !important; }
       .top_bar.prt-topbar-wrapper { border-bottom: 1px solid rgba(254, 196, 24, 0.22); }
@@ -94,13 +94,41 @@
       #totop.top-visible i { color: var(--base-dark) !important; }
       .text-base-skin { color: var(--base-skin-ink); }
       ::selection { background: var(--base-skin); color: var(--base-dark); }
+      .wow { visibility: visible !important; }
+      .page:not(:has(.hero-section)) .about-section .featured-icon-box { margin-top: 0 !important; margin-bottom: 30px; }
+      .footer .social-icons li > a i,
+      .footer .social-icons li > a i.fa.fa-facebook,
+      .footer .social-icons li > a i.fa.fa-instagram,
+      .footer .social-icons li > a i.flaticon-twitter,
+      .footer .social-icons li > a i.ti-pinterest {
+        background: #2b2b2b !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(254, 196, 24, 0.25);
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      }
+      .footer .social-icons li > a:hover i,
+      .footer .social-icons li > a:hover i.fa.fa-facebook,
+      .footer .social-icons li > a:hover i.fa.fa-instagram,
+      .footer .social-icons li > a:hover i.flaticon-twitter,
+      .footer .social-icons li > a:hover i.ti-pinterest {
+        background: var(--base-skin) !important;
+        color: var(--base-dark) !important;
+        border-color: var(--base-skin);
+      }
 
+      .hero-section.has-captions .hero-slide { position: relative; }
+      .hero-section.has-captions .hero-slide::after {
+        content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+        background: linear-gradient(95deg, rgba(16, 16, 16, 0.88) 0%, rgba(24, 24, 24, 0.72) 52%, rgba(30, 30, 30, 0.35) 100%);
+      }
       .hero-caption { position: absolute; inset: 0; display: flex; align-items: center; z-index: 2; padding: 120px 0 140px; }
       .hero-picture { display: contents; }
       .hero-caption > .container { width: 100%; }
       @media (min-width: 1200px) { .hero-caption > .container { max-width: none; padding: 0 100px; } }
-      .hero-caption-inner { max-width: 640px; color: #fff; }
-      .hero-caption-inner .hero-sub { display: inline-block; font-size: 15px; font-weight: 600; padding: 6px 16px; border-radius: 30px; background: rgba(255,255,255,.14); margin-bottom: 18px; }
+      .hero-caption-inner { max-width: 660px; color: #fff; }
+      .hero-caption-inner .hero-sub { display: inline-block; font-size: 14px; font-weight: 600; padding: 6px 16px; border-radius: 30px; background: rgba(254, 196, 24, 0.16); border: 1px solid rgba(254, 196, 24, 0.35); color: #fec418; margin-bottom: 18px; }
+      .section-title h3 span { color: var(--base-skin-ink); }
+      .portfolio-section .section-title h3 span { color: var(--base-skin); }
       .hero-caption-inner h1, .hero-caption-inner h2 { color: #fff; font-size: clamp(28px, 4vw, 58px); line-height: 1.15; font-weight: 700; margin-bottom: 26px; }
       .hero-caption-inner h1 span, .hero-caption-inner h2 span { color: var(--base-skin); }
       .hero-caption-inner h1:has(+ .hero-text), .hero-caption-inner h2:has(+ .hero-text) { margin-bottom: 16px; }

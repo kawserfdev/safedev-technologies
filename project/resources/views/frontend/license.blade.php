@@ -1,7 +1,7 @@
 @extends('layouts.front')
 
 @section('meta')
-    <title>License Required - {{ $gs->title ?? 'safedev-technologies' }}</title>
+    <title>License Required - {{ $gs->title ?? 'SafeDev Technologies' }}</title>
     <meta name="robots" content="noindex, nofollow">
 @endsection
 
@@ -219,7 +219,7 @@
 
         </div>
 
-        <p class="lcp-note">System protection by <strong>{{ $gs->title ?? 'safedev-technologies' }}</strong> &copy; {{ date('Y') }}</p>
+        <p class="lcp-note">System protection by <strong>{{ $gs->title ?? 'SafeDev Technologies' }}</strong> &copy; {{ date('Y') }}</p>
     </div>
 </section>
 </div>

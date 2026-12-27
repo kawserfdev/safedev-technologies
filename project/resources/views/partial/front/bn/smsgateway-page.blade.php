@@ -170,7 +170,7 @@
                 </div>
                 <div class="sms-btns">
                     <a href="{{ route('login') }}" class="prt-btn prt-btn-size-md prt-btn-shape-rounded prt-btn-style-fill prt-btn-color-skincolor">Open a free account</a>
-                    <a href="https://www.youtube.com/@official.creativedesign" class="prt-btn prt-btn-size-md prt-btn-shape-rounded prt-btn-style-fill prt-btn-color-darkcolor" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i>Watch video</a>
+                    <a href="{{ url('/contact') }}" class="prt-btn prt-btn-size-md prt-btn-shape-rounded prt-btn-style-fill prt-btn-color-darkcolor"><i class="fas fa-comments"></i>Start a conversation</a>
                 </div>
             </div>
             <div class="col-lg-6">

@@ -1,5 +1,4 @@
 <script>
-  new WOW().init();
   AOS.init({ offset: 0, duration: 400, delay: 0, once: true });
 
   (function ($) {

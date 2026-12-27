@@ -34,13 +34,13 @@
                 <div class="row mb-4">
                     <div class="col-lg-3 text-right"><h4 class="heading">{{ __('Nameserver 1') }} *</h4></div>
                     <div class="col-lg-6">
-                        <input type="text" class="form-control" name="nameserver1" value="{{ old('nameserver1', $ns1) }}" placeholder="ns1.surokkhait.com" required maxlength="255">
+                        <input type="text" class="form-control" name="nameserver1" value="{{ old('nameserver1', $ns1) }}" placeholder="ns1.safedevtech.com" required maxlength="255">
                     </div>
                 </div>
                 <div class="row mb-4">
                     <div class="col-lg-3 text-right"><h4 class="heading">{{ __('Nameserver 2') }}</h4></div>
                     <div class="col-lg-6">
-                        <input type="text" class="form-control" name="nameserver2" value="{{ old('nameserver2', $ns2) }}" placeholder="ns2.surokkhait.com" maxlength="255">
+                        <input type="text" class="form-control" name="nameserver2" value="{{ old('nameserver2', $ns2) }}" placeholder="ns2.safedevtech.com" maxlength="255">
                     </div>
                 </div>
                 <div class="row mb-4">

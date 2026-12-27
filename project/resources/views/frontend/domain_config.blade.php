@@ -1,4 +1,4 @@
-﻿@extends('layouts.front')
+@extends('layouts.front')
 
 @section('meta')
     <title>Configure Your Order - {{ $gs->title }}</title>
@@ -13,9 +13,9 @@
     .dcf-page .dcf-steps { display: flex; justify-content: space-between; list-style: none; padding: 0 !important; margin: 0 auto 60px; max-width: 640px; position: relative; }
     .dcf-page .dcf-steps::before { content: ""; position: absolute; left: 30px; right: 30px; top: 29px; height: 2px; background: #d9e1ee; }
     .dcf-page .dcf-steps li { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .dcf-page .dcf-step-dot { width: 60px; height: 60px; display: grid; place-items: center; border-radius: 15px; background: #fff; border: 1px solid #e3e8f0; color: var(--text-muted); font-size: 20px; font-weight: 600; box-shadow: 0 10px 24px rgba(0, 23, 70, .06); }
+    .dcf-page .dcf-step-dot { width: 60px; height: 60px; display: grid; place-items: center; border-radius: 15px; background: #fff; border: 1px solid #e6e0d4; color: var(--text-muted); font-size: 20px; font-weight: 600; box-shadow: 0 10px 24px rgba(30, 30, 30, .06); }
     .dcf-page .dcf-steps li.done .dcf-step-dot { background: var(--base-dark); border-color: var(--base-dark); color: #fff; }
-    .dcf-page .dcf-steps li.active .dcf-step-dot { background: var(--base-skin); border-color: var(--base-skin); color: #fff; box-shadow: 0 0 0 6px var(--accent-shadow-xs, rgba(0, 84, 223, .1)); }
+    .dcf-page .dcf-steps li.active .dcf-step-dot { background: var(--base-skin); border-color: var(--base-skin); color: var(--base-dark); box-shadow: 0 0 0 6px var(--accent-shadow-xs, rgba(254, 196, 24, .22)); }
     .dcf-page .dcf-step-label { font-size: 15px; font-weight: 600; color: var(--base-dark); }
     .dcf-page .dcf-steps li:not(.done):not(.active) .dcf-step-label { color: var(--text-muted); }
 
@@ -33,7 +33,7 @@
     .dcf-page .dcf-field textarea { width: 100%; height: 52px; margin: 0; padding: 0 18px; border: 1px solid #e3e8f0; border-radius: 12px; background: #fff; color: var(--base-dark); font-size: 15px; outline: none; transition: border-color .2s, box-shadow .2s; }
     .dcf-page .dcf-field textarea { height: auto; min-height: 100px; padding: 14px 18px; resize: vertical; }
     .dcf-page .dcf-field input[type="text"]:focus,
-    .dcf-page .dcf-field textarea:focus { border-color: var(--base-skin); box-shadow: 0 0 0 4px var(--accent-shadow-xs, rgba(0, 84, 223, .1)); }
+    .dcf-page .dcf-field textarea:focus { border-color: var(--base-skin); box-shadow: 0 0 0 4px var(--accent-shadow-xs, rgba(254, 196, 24, .22)); }
     .dcf-page .dcf-hint { display: block; margin-top: 10px; color: var(--text-muted); font-size: 13px; }
 
     .dcf-page .billing-years-group, .dcf-page .billing-period-group { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -42,15 +42,15 @@
     .dcf-page .billing-period-card { min-width: 140px; }
     .dcf-page .billing-year-card:hover, .dcf-page .billing-period-card:hover { border-color: var(--base-skin); }
     .dcf-page .billing-year-card input, .dcf-page .billing-period-card input { position: absolute; opacity: 0; width: 0; height: 0; }
-    .dcf-page .billing-year-card.selected, .dcf-page .billing-period-card.selected { border-color: var(--base-skin); background: var(--base-skin); box-shadow: 0 12px 26px var(--accent-shadow-sm, rgba(0, 84, 223, .16)); }
+    .dcf-page .billing-year-card.selected, .dcf-page .billing-period-card.selected { border-color: var(--base-skin); background: var(--base-skin); box-shadow: 0 12px 26px var(--accent-shadow-sm, rgba(254, 196, 24, .25)); }
     .dcf-page .billing-year-card .years-num { font-size: 28px; line-height: 1; font-weight: 700; color: var(--base-dark); font-family: var(--base-headingfont); }
     .dcf-page .billing-year-card .years-label { margin-top: 4px; font-size: 13px; font-weight: 500; color: var(--text-muted); }
     .dcf-page .billing-period-card .period-title { font-size: 16px; font-weight: 600; color: var(--base-dark); }
-    .dcf-page .billing-period-card .period-price { margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--base-skin); }
-    .dcf-page :is(.billing-year-card, .billing-period-card).selected :is(.years-num, .years-label, .period-title, .period-price) { color: #fff; }
+    .dcf-page .billing-period-card .period-price { margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--base-skin-ink, #946600); }
+    .dcf-page :is(.billing-year-card, .billing-period-card).selected :is(.years-num, .years-label, .period-title, .period-price) { color: var(--base-dark); }
 
     .dcf-page .payment-card { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 0; padding: 18px 22px; border: 1px solid var(--base-skin); border-radius: 15px; background: var(--base-grey); cursor: pointer; }
-    .dcf-page .payment-card .pay-logo { width: 60px; height: 60px; display: grid; place-items: center; border-radius: 15px; background: var(--base-skin); color: #fff; font-size: 24px; }
+    .dcf-page .payment-card .pay-logo { width: 60px; height: 60px; display: grid; place-items: center; border-radius: 15px; background: var(--base-skin); color: var(--base-dark); font-size: 24px; }
     .dcf-page .payment-card .pay-text { flex: 1; min-width: 160px; }
     .dcf-page .payment-card .pay-text b { display: block; font-size: 17px; font-weight: 600; color: var(--base-dark); }
     .dcf-page .payment-card .pay-text small { font-size: 14px; color: var(--text-muted); }

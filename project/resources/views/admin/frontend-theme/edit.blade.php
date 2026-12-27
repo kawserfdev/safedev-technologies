@@ -634,7 +634,7 @@
                                 <i style="background:#1e1e1e;"></i>
                                 <i style="background:#ff9f0a;"></i>
                             </span>
-                            safedev-technologies
+                            SafeDev Technologies
                         </button>
                         <button type="button" class="theme-editor__preset" data-preset="purple">
                             <span class="theme-editor__preset-dots">
@@ -736,7 +736,7 @@
                             </div>
                         </div>
                         <div class="theme-mock__hero">
-                            <h5 style="color: var(--adm-text);">safedev-technologies</h5>
+                            <h5 style="color: var(--adm-text);">SafeDev Technologies</h5>
                             <div class="theme-mock__hero-accent" id="mock-hero-accent">আপনার ডিজিটাল সমাধান</div>
                             <button type="button" class="theme-mock__btn" id="mock-btn">Get Started</button>
                         </div>
@@ -746,7 +746,7 @@
                                 <i class="fab fa-facebook-f" id="mock-icon-1"></i>
                                 <i class="fab fa-instagram" id="mock-icon-2"></i>
                             </div>
-                            © {{ date('Y') }} safedev-technologies
+                            © {{ date('Y') }} SafeDev Technologies
                         </div>
                     </div>
                 </div>

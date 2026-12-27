@@ -5,23 +5,23 @@
 @endphp
 
 @section('meta')
-    <title>{{ __('Product') }} - {{ $gs->title }}</title>
+    <title>{{ __('Product') }} - {{ $gs->title ?: 'SafeDev Technologies' }}</title>
     <meta name="description" content="{{ $metaDesc }}">
-    <meta name="keywords" content="Product,laravel theme,theme,price plan,price,portfolio,our portfolio,service,our service,about us,safedev-technologies,www.creativedesign.com.bd,creativedesign.com.bd,web designer in bd,web designer in bangladesh,web designer in lalmonirhat,web designer in rangpur,graphics design,graphics designer in bd,graphics designer in lalmonirhat,graphics designer in rangpur,seo expert in bd,seo expert in lalmonirhat,seo expert in rangpur,Laravel expert in bd,Laravel expert in lalmonirhat,Laravel expert in rangpur,news portal in lalmonirhat,news portal,laravel news portal in bd,news portal in bd,laravel bangla news portal,laravel ecommerce,laravel ecommerce in bd,ecommerce,bd ecommerce,woocommerce,wordpress ecommerce,ecommerce website,ecommerce website in bd,ecommerce website in lalmonirhat,wordpress news portal,news theme,laravel theme,laravel news portal theme,bd theme,themebazar,epaper theme,laravel epaper,it solution bd,itsolutionbd,shadhin it solution,shadhinitsolution.com,web designer in bhola,software developer in bhola,graphics designer in bhola">
-    <meta name="author" content="{{ $gs->title }}">
+    <meta name="keywords" content="SaaS templates, Laravel web applications, digital products, software solutions, SafeDev Technologies, Dhaka Bangladesh">
+    <meta name="author" content="{{ $gs->title ?: 'SafeDev Technologies' }}">
     <link rel="canonical" href="{{ url()->current() }}">
-    <meta property="og:title" content="{{ __('Product') }} - {{ $gs->title }}" />
+    <meta property="og:title" content="{{ __('Product') }} - {{ $gs->title ?: 'SafeDev Technologies' }}" />
     <meta property="og:description" content="{{ $metaDesc }}" />
-    <meta property="og:image" content="https://www.creativedesign.com.bd/assets/images/logo/theme.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image" content="{{ url('assets/inqord/uploads/safedev-logo.png') }}" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
     <meta property="og:url" content="{{ url()->current() }}" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="{{ $gs->title }}" />
+    <meta property="og:site_name" content="{{ $gs->title ?: 'SafeDev Technologies' }}" />
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ __('Product') }} - {{ $gs->title }}">
+    <meta name="twitter:title" content="{{ __('Product') }} - {{ $gs->title ?: 'SafeDev Technologies' }}">
     <meta name="twitter:description" content="{{ $metaDesc }}">
-    <meta name="twitter:image" content="https://www.creativedesign.com.bd/assets/images/logo/theme.jpg">
+    <meta name="twitter:image" content="{{ url('assets/inqord/uploads/safedev-logo.png') }}">
 @endsection
 
 @push('styles')

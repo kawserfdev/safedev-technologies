@@ -223,9 +223,9 @@
     </div>
 
     <div class="footer">
-        <p><strong>Email:</strong> {{ $gs->email }} | <strong>Web:</strong> www.creativedesign.com.bd</p>
-        <p><strong>Address:</strong> House: Munshi Bari, Nayarhat, Lalmonirhat.</p>
-        <p><strong>Mobile:</strong> 01849832178</p>
+        <p><strong>Email:</strong> {{ $gs->email ?: 'hello@safedevtech.com' }} | <strong>Company:</strong> {{ $gs->title ?: 'SafeDev Technologies' }}</p>
+        <p><strong>Address:</strong> {{ $gs->address ?: 'Dhaka, Bangladesh' }}</p>
+        <p><strong>Mobile:</strong> {{ $gs->phone ?: '+8809697775391' }}</p>
 
         @if($order->support_note)
             <div style="margin-top: 15px;">

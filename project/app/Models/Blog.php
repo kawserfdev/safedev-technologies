@@ -74,10 +74,13 @@ class Blog extends Model
     {
         $admin = $this->admin ?? Admin::orderBy('id')->first();
         if ($admin && $admin->photo) {
-            return asset_image('assets/images/admin/' . $admin->photo);
+            $file = dirname(base_path()) . '/assets/images/admin/' . ltrim((string) $admin->photo, '/');
+            if (is_file($file)) {
+                return asset_image('assets/images/admin/' . $admin->photo);
+            }
         }
 
-        return 'https://ui-avatars.com/api/?background=2563eb&color=fff&name=' . urlencode($this->author_name);
+        return url('assets/inqord/uploads/safedev-logo.png');
     }
 
     public function getCategoryListAttribute(): array

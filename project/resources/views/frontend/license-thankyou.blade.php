@@ -1,7 +1,7 @@
 @extends('layouts.front')
 
 @section('meta')
-    <title>Payment {{ $type === 'success' ? 'Successful' : ($type === 'pending' ? 'Pending' : 'Failed') }} - {{ $gs->title ?? 'safedev-technologies' }}</title>
+    <title>Payment {{ $type === 'success' ? 'Successful' : ($type === 'pending' ? 'Pending' : 'Failed') }} - {{ $gs->title ?? 'SafeDev Technologies' }}</title>
     <meta name="robots" content="noindex, nofollow">
 @endsection
 
@@ -186,7 +186,7 @@ LICENSE_SIGNATURE={{ $licenseData['signature_key'] }}</pre>
                     </div>
                 </div>
 
-                <p class="lty-footer">System protection by <strong>{{ $gs->title ?? 'safedev-technologies' }}</strong> &copy; {{ date('Y') }}</p>
+                <p class="lty-footer">System protection by <strong>{{ $gs->title ?? 'SafeDev Technologies' }}</strong> &copy; {{ date('Y') }}</p>
             </div>
         </div>
     </div>

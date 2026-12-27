@@ -9,25 +9,25 @@
 @endphp
 
 @section('meta')
-    <title>{{ __('Price Plan') }} - {{ $gs->title }}</title>
+    <title>{{ __('Price Plan') }} - {{ $gs->title ?: 'SafeDev Technologies' }}</title>
     <meta name="description" content="{{ $metaDesc }}">
-    <meta name="keywords" content="price plan,pricing,packages,web design price,website package,web designer in bangladesh,web designer in rangpur,web designer in lalmonirhat,graphic design,SEO expert in bangladesh,Laravel expert in bangladesh,laravel ecommerce,ecommerce website,news portal,wordpress ecommerce,IT solution,safedev-technologies,creativedesign.com.bd">
-    <meta name="author" content="{{ $gs->title }}">
+    <meta name="keywords" content="pricing, software development packages, web application pricing, SaaS MVP packages, SafeDev Technologies, Dhaka Bangladesh">
+    <meta name="author" content="{{ $gs->title ?: 'SafeDev Technologies' }}">
     <link rel="canonical" href="{{ url()->current() }}">
 
-    <meta property="og:title" content="{{ __('Price Plan') }} - {{ $gs->title }}" />
+    <meta property="og:title" content="{{ __('Price Plan') }} - {{ $gs->title ?: 'SafeDev Technologies' }}" />
     <meta property="og:description" content="{{ $metaDesc }}" />
-    <meta property="og:image" content="https://www.creativedesign.com.bd/assets/images/logo/price.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image" content="{{ url('assets/inqord/uploads/safedev-logo.png') }}" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
     <meta property="og:url" content="{{ url()->current() }}" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="{{ $gs->title }}" />
+    <meta property="og:site_name" content="{{ $gs->title ?: 'SafeDev Technologies' }}" />
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ __('Price Plan') }} - {{ $gs->title }}">
+    <meta name="twitter:title" content="{{ __('Price Plan') }} - {{ $gs->title ?: 'SafeDev Technologies' }}">
     <meta name="twitter:description" content="{{ $metaDesc }}">
-    <meta name="twitter:image" content="https://www.creativedesign.com.bd/assets/images/logo/price.png">
+    <meta name="twitter:image" content="{{ url('assets/inqord/uploads/safedev-logo.png') }}">
 @endsection
 
 @push('styles')
@@ -52,11 +52,15 @@
     .cdp-page .prt-p_table-footer .prt-btn { width: 100%; text-align: center; justify-content: center; }
     .cdp-page .cdp-ribbon {
         position: absolute; top: 16px; right: 16px; z-index: 2; padding: 4px 12px; border-radius: 50px;
-        background: var(--base-skin); color: var(--base-white); font-size: 12px; font-weight: 600; line-height: 20px;
+        background: var(--base-skin); color: var(--base-dark); font-size: 12px; font-weight: 700; line-height: 20px;
     }
     .cdp-page .cdp-featured .prt-pricing-plan:before { background-color: var(--base-skin); }
-    .cdp-page .cdp-featured .cdp-ribbon { background: var(--base-dark); }
-    .cdp-page .cdp-featured .prt-pricing-plan { box-shadow: 0 24px 50px rgba(0, 23, 70, .12); }
+    .cdp-page .cdp-featured .cdp-ribbon { background: var(--base-dark); color: var(--base-skin); }
+    .cdp-page .cdp-featured .prt-p_table-head .prt-p_table-title h5,
+    .cdp-page .cdp-featured .prt-ptablebox-cur-symbol,
+    .cdp-page .cdp-featured .prt-ptablebox-price-value,
+    .cdp-page .cdp-featured .pac_frequency { color: var(--base-dark) !important; }
+    .cdp-page .cdp-featured .prt-pricing-plan { box-shadow: 0 24px 50px rgba(30, 30, 30, .12); }
     .cdp-page .cdp-empty { padding: 50px 30px; border-radius: 15px; background: var(--base-grey); text-align: center; }
     .cdp-page .about-featured-icon-box-inner h4 { font-size: 18px; margin-bottom: 4px; }
     .cdp-page .cdp-call-wrap .prt-featured-icon-box-inner { margin-bottom: 30px; }

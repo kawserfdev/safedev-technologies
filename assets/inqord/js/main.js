@@ -729,24 +729,28 @@ $('.slick_slider_center').slick({
     const $slider = $('.hero-banner');
 
     $slider.on('init', function(event, slick) {
-      console.log('Slick initialized');
-      animateHeroText(slick.$slides[0]);
+      if (slick && slick.$slides && slick.$slides[0]) {
+        animateHeroText(slick.$slides[0]);
+      }
     });
 
     $slider.on('afterChange', function(event, slick, currentSlide) {
-      console.log('Slide changed to:', currentSlide);
-      animateHeroText(slick.$slides[currentSlide]);
+      if (slick && slick.$slides && slick.$slides[currentSlide]) {
+        animateHeroText(slick.$slides[currentSlide]);
+      }
     });
 
-    $slider.slick({
-      slidesToShow: 1,
-      arrows: true,
-      dots: true,
-      autoplay: true,
-      autoplaySpeed: 5000,
-      infinite: true,
-      speed: 600,
-    });
+    if ($slider.length && !$slider.hasClass('slick-initialized')) {
+      $slider.slick({
+        slidesToShow: 1,
+        arrows: true,
+        dots: true,
+        autoplay: true,
+        autoplaySpeed: 5000,
+        infinite: true,
+        speed: 600,
+      });
+    }
   });
   function animateHeroText(context) {
   if (!context) return;
@@ -1502,11 +1506,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // hero-banner
 $(document).ready(function () {
-  new WOW().init();
-
   const $slider = $('.hero-banner');
 
-  if ($slider.length > 0) {
+  if ($slider.length > 0 && !$slider.hasClass('slick-initialized')) {
     $slider.slick({
       autoplay: true,
       autoplaySpeed: 6000,

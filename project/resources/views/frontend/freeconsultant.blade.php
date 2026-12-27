@@ -1,13 +1,13 @@
-﻿@extends('layouts.front')
+@extends('layouts.front')
 
 @php
-    $metaDesc = 'Book a free consultation with the ' . $gs->title . ' team and get expert advice on websites, software and digital marketing for your business.';
+    $metaDesc = 'Start a conversation with SafeDev Technologies — clear scope, honest timelines, and technical guidance for custom software, web apps, mobile apps, AI automation and SaaS.';
 @endphp
 
 @section('meta')
-    <title>Free Consultation - {{ $gs->title }}</title>
+    <title>Free Consultation - {{ $gs->title ?: 'SafeDev Technologies' }}</title>
     <meta name="description" content="{{ $metaDesc }}">
-    <meta name="keywords" content="free consultation, IT consultancy, website consultation, digital marketing advice, {{ $gs->title }}">
+    <meta name="keywords" content="free consultation, software architecture consultation, MVP consultation, SafeDev Technologies, Dhaka Bangladesh">
     <link rel="canonical" href="{{ url()->current() }}">
     <meta property="og:title" content="Free Consultation - {{ $gs->title }}" />
     <meta property="og:description" content="{{ $metaDesc }}" />
@@ -18,7 +18,7 @@
 @section('contents')
     @include('frontend.partials.page-banner', [
         'title' => 'Book a free [consultation]',
-        'subtitle' => 'Start your business\'s digital journey with advice from our experienced team.',
+        'subtitle' => 'Tell us where technology is holding your business back. Focus on growth. Leave technology to us.',
         'crumb' => 'Free Consultation',
     ])
 
@@ -204,24 +204,24 @@
 
 @push('styles')
 <style>
-    .fc-page .fc-form-card { padding: 45px; border-radius: 30px; background: var(--base-white); box-shadow: 0 25px 60px rgba(0, 23, 70, .08); }
-    .fc-page .fc-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; margin-bottom: 16px; border-radius: 30px; background: rgba(0, 84, 223, .1); color: var(--base-skin); font-size: 14px; font-weight: 600; }
+    .fc-page .fc-form-card { padding: 45px; border-radius: 30px; background: var(--base-white); box-shadow: 0 25px 60px rgba(30, 30, 30, .08); }
+    .fc-page .fc-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; margin-bottom: 16px; border-radius: 30px; background: rgba(254, 196, 24, .18); color: var(--base-skin-ink, #946600); font-size: 14px; font-weight: 600; }
     .fc-page .fc-form-card h3 { font-size: 30px; line-height: 1.25; margin-bottom: 8px; color: var(--base-dark); }
-    .fc-page .fc-form-intro { margin-bottom: 28px; color: #566e7c; }
+    .fc-page .fc-form-intro { margin-bottom: 28px; color: #5c5952; }
     .fc-page .fc-field { margin-bottom: 20px; }
     .fc-page .fc-field label { display: block; margin-bottom: 8px; font-size: 15px; font-weight: 600; color: var(--base-dark); }
-    .fc-page .fc-field :is(input, textarea) { width: 100%; height: 52px; padding: 0 18px; border: 1px solid #e3e8f0; border-radius: 12px; background: var(--base-white); color: var(--base-dark); font-size: 15px; transition: border-color .2s, box-shadow .2s; }
+    .fc-page .fc-field :is(input, textarea) { width: 100%; height: 52px; padding: 0 18px; border: 1px solid #e6e0d4; border-radius: 12px; background: var(--base-white); color: var(--base-dark); font-size: 15px; transition: border-color .2s, box-shadow .2s; }
     .fc-page .fc-field textarea { height: auto; min-height: 140px; padding: 14px 18px; resize: vertical; }
-    .fc-page .fc-field :is(input, textarea):focus { outline: none; border-color: var(--base-skin); box-shadow: 0 0 0 4px rgba(0, 84, 223, .12); }
+    .fc-page .fc-field :is(input, textarea):focus { outline: none; border-color: var(--base-skin); box-shadow: 0 0 0 4px rgba(254, 196, 24, .22); }
     .fc-page .fc-submit { width: 100%; border: 0; cursor: pointer; justify-content: center; }
     .fc-page .fc-alert { display: flex; gap: 10px; align-items: flex-start; padding: 14px 18px; margin-bottom: 24px; border-radius: 12px; font-size: 15px; }
     .fc-page .fc-alert-success { background: #e8f7ee; color: #146c43; border: 1px solid #b7e4c7; }
     .fc-page .fc-alert-danger { background: #fdecec; color: #b42318; border: 1px solid #f5c2c0; }
     .fc-page .fc-step-section { padding: 100px 0; }
     .fc-page .fc-step-icon { width: 100px; height: 100px; display: flex; align-items: center; justify-content: center; background: var(--base-grey); transition: background .4s; }
-    .fc-page .fc-step-icon i { font-size: 44px; line-height: 1; color: var(--base-skin); transition: color .4s; }
+    .fc-page .fc-step-icon i { font-size: 44px; line-height: 1; color: var(--base-skin-ink, #946600); transition: color .4s; }
     .fc-page .prt-stepbox:hover .fc-step-icon { background: var(--base-skin); }
-    .fc-page .prt-stepbox:hover .fc-step-icon i { color: var(--base-white); }
+    .fc-page .prt-stepbox:hover .fc-step-icon i { color: var(--base-dark); }
     .fc-page .prt-stepbox-content { display: flex; }
     @media (max-width: 991px) { .fc-page .fc-step-section { padding: 70px 0; } }
     @media (max-width: 767px) {

@@ -5,7 +5,7 @@
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-    	<meta name="author" content="safedev-technologies">
+    	<meta name="author" content="SafeDev Technologies">
     	<meta name="csrf-token" content="{{ csrf_token() }}">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,8 +105,8 @@
 					<div class="container-fluid">
 						<div class="d-flex justify-content-between align-self-center">
 							<a class="admin-logo d-inline-flex align-items-center" style="gap:10px;text-decoration:none;" href="{{ route('admin.dashboard') }}">
-								<img src="{{$gs->logo ? asset_image('assets/images/logo/'.$gs->logo) : asset_image('assets/images/logo/safedev-logo.png')}}" alt="{{ $gs->title ?? 'safedev-technologies' }}" style="height:40px;width:auto;border-radius:8px;">
-								<span style="font-weight:700;font-size:1.05rem;letter-spacing:-0.02em;color:#ffffff;">{{ $gs->title ?: 'safedev-technologies' }}</span>
+								<img src="{{$gs->logo ? asset_image('assets/images/logo/'.$gs->logo) : asset_image('assets/images/logo/safedev-logo.png')}}" alt="{{ $gs->title ?? 'SafeDev Technologies' }}" style="height:40px;width:auto;border-radius:8px;">
+								<span style="font-weight:700;font-size:1.05rem;letter-spacing:-0.02em;color:#ffffff;">{{ $gs->title ?: 'SafeDev Technologies' }}</span>
 							</a>
 							<div class="menu-toggle-button">
 								<a class="nav-link" href="javascript:;" id="sidebarCollapse">

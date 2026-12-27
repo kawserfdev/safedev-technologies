@@ -2,8 +2,8 @@
 
 @php
     $hero = \DB::table('about_section_contents')->where('id', 1)->first();
-    $services = App\Models\Service::orderBy('id', 'desc')->get();
-    $metaDesc = 'Web design, software, digital marketing and IT services that help your business grow.';
+    $services = App\Models\Service::orderBy('id', 'asc')->get();
+    $metaDesc = 'What SafeDev Technologies builds: custom software development, web applications, mobile apps, AI & automation solutions, SaaS products, and API & cloud solutions.';
 
     $iq ??= app(\App\Services\InqordHomeContent::class);
     $ia ??= fn ($p) => url('assets/inqord/' . $p);
@@ -13,23 +13,23 @@
 @endphp
 
 @section('meta')
-    <title>Our Services - {{ $gs->title }}</title>
+    <title>Our Services - {{ $gs->title ?: 'SafeDev Technologies' }}</title>
     <meta name="description" content="{{ $metaDesc }}">
-    <meta name="keywords" content="services, web design, software development, digital marketing, SEO, graphic design, hosting, {{ $gs->title }}">
-    <meta name="author" content="{{ $gs->title }}">
+    <meta name="keywords" content="custom software development, web application development, mobile app development, AI automation solutions, SaaS development, API integration, cloud solutions, SafeDev Technologies">
+    <meta name="author" content="SafeDev Technologies">
     <link rel="canonical" href="{{ url()->current() }}">
-    <meta property="og:title" content="Our Services - {{ $gs->title }}" />
+    <meta property="og:title" content="What We Build - SafeDev Technologies" />
     <meta property="og:description" content="{{ $metaDesc }}" />
-    <meta property="og:image" content="https://www.creativedesign.com.bd/assets/images/logo/service.webp" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image" content="{{ url('assets/inqord/uploads/safedev-logo.png') }}" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
     <meta property="og:url" content="{{ url()->current() }}" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="{{ $gs->title }}" />
+    <meta property="og:site_name" content="SafeDev Technologies" />
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Our Services - {{ $gs->title }}">
+    <meta name="twitter:title" content="What We Build - SafeDev Technologies">
     <meta name="twitter:description" content="{{ $metaDesc }}">
-    <meta name="twitter:image" content="https://www.creativedesign.com.bd/assets/images/logo/service.webp">
+    <meta name="twitter:image" content="{{ url('assets/inqord/uploads/safedev-logo.png') }}">
 @endsection
 
 @push('styles')
@@ -40,33 +40,33 @@
         transition: background-color .4s ease, box-shadow .4s ease, border-color .4s ease, transform .4s ease;
     }
     .cds-page .service-icon-box:hover .service-iconbox-inner {
-        background-color: var(--base-white); border-color: #e3e8f0;
-        box-shadow: 0 18px 40px rgba(0, 23, 70, .08); transform: translateY(-4px);
+        background-color: var(--base-white); border-color: #e6e0d4;
+        box-shadow: 0 18px 40px rgba(30, 30, 30, .08); transform: translateY(-4px);
     }
     .cds-page .cds-icon {
         width: 70px; height: 70px; min-width: 70px; border-radius: 15px;
         display: flex; align-items: center; justify-content: center;
-        background: var(--base-skin); color: var(--base-white); font-size: 28px;
-        transition: background-color .4s ease;
+        background: var(--base-skin); color: var(--base-dark); font-size: 28px;
+        transition: background-color .4s ease, color .4s ease;
     }
-    .cds-page .service-icon-box:hover .cds-icon { background: var(--base-dark); }
+    .cds-page .service-icon-box:hover .cds-icon { background: var(--base-dark); color: var(--base-skin); }
     .cds-page .service-content-box .service-des p { -webkit-line-clamp: 4; }
     .cds-page .prt-bottom-buttonbox { margin-top: 18px; }
     .cds-page .cds-empty {
         padding: 50px 30px; border-radius: 15px; background: var(--base-grey); text-align: center;
     }
-    .cds-page .cds-empty i { font-size: 40px; color: var(--base-skin); }
+    .cds-page .cds-empty i { font-size: 40px; color: var(--base-skin-ink, #946600); }
     .cds-page .cds-about-img { position: relative; }
     .cds-page .cds-about-img img { width: 100%; object-fit: cover; }
     .cds-page .cds-about-badge {
         position: absolute; left: 30px; bottom: 30px; display: flex; align-items: center; gap: 14px;
         padding: 18px 22px; border-radius: 15px; background: var(--base-white);
-        box-shadow: 0 18px 40px rgba(0, 23, 70, .14); max-width: calc(100% - 60px);
+        box-shadow: 0 18px 40px rgba(30, 30, 30, .14); max-width: calc(100% - 60px);
     }
     .cds-page .cds-about-badge i {
         width: 52px; height: 52px; min-width: 52px; border-radius: 50%;
         display: flex; align-items: center; justify-content: center;
-        background: var(--base-skin); color: var(--base-white); font-size: 22px;
+        background: var(--base-skin); color: var(--base-dark); font-size: 22px;
     }
     .cds-page .cds-about-badge h4 { margin: 0; font-size: 18px; line-height: 24px; color: var(--base-dark); }
     .cds-page .cds-about-badge p { margin: 0; font-size: 14px; line-height: 20px; }
@@ -84,8 +84,8 @@
 
 @section('contents')
     @include('frontend.partials.page-banner', [
-        'title' => !empty($hero->title) ? $hero->title : 'Our premium [services]',
-        'subtitle' => $hero->subtitle ?? 'Premium websites, software, digital marketing and IT solutions for growing businesses.',
+        'title' => 'What we [build]',
+        'subtitle' => 'Reliable software, web applications, mobile apps, AI automation, and cloud systems tailored to how your business actually operates.',
         'crumb' => 'Services',
     ])
 
@@ -96,9 +96,9 @@
                     <div class="col-lg-12 m-auto">
                         <div class="service-section-title pb-20">
                             <div class="section-title-block text-center">
-                                <div class="subtitle-wrapper"><div class="subtitle"><h2>What we do</h2></div></div>
-                                <div class="section-title"><h3 class="title">Complete solutions for <span>your business</span></h3></div>
-                                <div class="section-desc"><p class="m-0">From strategy to launch and beyond, we build, grow and protect your digital presence.</p></div>
+                                <div class="subtitle-wrapper"><div class="subtitle"><h2>What we build</h2></div></div>
+                                <div class="section-title"><h3 class="title">Focus on growth. <span>Leave technology to us.</span></h3></div>
+                                <div class="section-desc"><p class="m-0">Reliable engineering built for startup founders, CEOs, CTOs, and business owners—from first working MVP to ongoing iteration and maintenance.</p></div>
                             </div>
                         </div>
                     </div>
@@ -143,8 +143,8 @@
                         <div class="featured-icon-box d-flex">
                             <div class="featured-icon"><i class="flaticon-award"></i></div>
                             <div class="featured-content">
-                                <div class="featured-title"><h2>Proven expertise</h2></div>
-                                <div class="featured-dec"><p>Years of hands-on experience delivering projects for businesses of every size.</p></div>
+                                <div class="featured-title"><h2>Clear scope first</h2></div>
+                                <div class="featured-dec"><p>Clear scope before we start and honest timelines explained in plain language.</p></div>
                             </div>
                         </div>
                     </div>
@@ -152,8 +152,8 @@
                         <div class="featured-icon-box d-flex">
                             <div class="featured-icon"><i class="ti-rocket"></i></div>
                             <div class="featured-content">
-                                <div class="featured-title"><h2>On-time delivery</h2></div>
-                                <div class="featured-dec"><p>Clear milestones, regular updates and launches that happen when promised.</p></div>
+                                <div class="featured-title"><h2>Updates you don’t chase</h2></div>
+                                <div class="featured-dec"><p>Regular progress updates and technology choices made for your business case.</p></div>
                             </div>
                         </div>
                     </div>
@@ -161,8 +161,8 @@
                         <div class="featured-icon-box d-flex">
                             <div class="featured-icon"><i class="ti-headphone-alt"></i></div>
                             <div class="featured-content">
-                                <div class="featured-title"><h2>Dedicated support</h2></div>
-                                <div class="featured-dec"><p>A friendly team that stays with you long after your project goes live.</p></div>
+                                <div class="featured-title"><h2>Support after launch</h2></div>
+                                <div class="featured-dec"><p>Ongoing maintenance, improvement, and technical support as you grow.</p></div>
                             </div>
                         </div>
                     </div>
@@ -183,9 +183,9 @@
                     <div class="col-xl-7 col-lg-7 m-auto mt-0 mb-0 res-991-mt-40 pl-30 res-1199-pl-15">
                         <div class="about-content-wrap">
                             <div class="section-title-block">
-                                <div class="subtitle-wrapper"><div class="subtitle"><h2>Why choose us</h2></div></div>
-                                <div class="section-title"><h3 class="title">One partner for every <span>digital need</span></h3></div>
-                                <div class="section-desc"><p class="m-0">We combine design, engineering and marketing under one roof, so your website, software and campaigns work together and deliver measurable results.</p></div>
+                                <div class="subtitle-wrapper"><div class="subtitle"><h2>How we work</h2></div></div>
+                                <div class="section-title"><h3 class="title">Reliable engineering, <span>zero bloat</span></h3></div>
+                                <div class="section-desc"><p class="m-0">We help startups and businesses build custom software, web apps, mobile products, and automation—and we tell you when a simpler solution is the better one.</p></div>
                             </div>
                             <div class="about-featured-section pt-50 res-991-pt-30">
                                 <div class="row">
@@ -194,15 +194,15 @@
                                             <div class="about-featured-icon-box-inner d-flex">
                                                 <div class="prt-icon-box pr-15"><i class="flaticon-check-box"></i></div>
                                                 <div class="about-featured-content"><div class="about-featured-title">
-                                                    <h4>Tailored strategy</h4>
-                                                    <p>Every solution is planned around your goals.</p>
+                                                    <h4>Built for your business case</h4>
+                                                    <p>Practical architecture chosen for reliability, not novelty.</p>
                                                 </div></div>
                                             </div>
                                             <div class="about-featured-icon-box-inner pt-20 d-flex">
                                                 <div class="prt-icon-box pr-15"><i class="flaticon-check-box"></i></div>
                                                 <div class="about-featured-content"><div class="about-featured-title">
-                                                    <h4>Transparent pricing</h4>
-                                                    <p class="m-0">No hidden costs, ever.</p>
+                                                    <h4>Startup MVP to scale</h4>
+                                                    <p class="m-0">Ship your first version fast and iterate with confidence.</p>
                                                 </div></div>
                                             </div>
                                         </div>

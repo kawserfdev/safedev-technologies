@@ -1,26 +1,26 @@
 @extends('layouts.front')
 
 @php
-    $metaDesc = 'Explore our portfolio of websites, software and digital projects.';
+    $metaDesc = 'Explore SafeDev Technologies projects across custom software, web applications, mobile apps, AI automation, and SaaS systems.';
 @endphp
 
 @section('meta')
-    <title>{{ __('Portfolio') }} - {{ $gs->title }}</title>
+    <title>{{ __('Portfolio') }} - {{ $gs->title ?: 'SafeDev Technologies' }}</title>
     <meta name="description" content="{{ $metaDesc }}">
-    <meta name="keywords" content="portfolio,our portfolio,projects,our work,services,about us,safedev-technologies,creativedesign.com.bd">
-    <meta name="author" content="{{ $gs->title }}">
+    <meta name="keywords" content="portfolio, software portfolio, web application projects, SaaS case studies, SafeDev Technologies">
+    <meta name="author" content="{{ $gs->title ?: 'SafeDev Technologies' }}">
     <link rel="canonical" href="{{ url()->current() }}">
 
-    <meta property="og:title" content="{{ __('Portfolio') }} - {{ $gs->title }}" />
+    <meta property="og:title" content="{{ __('Portfolio') }} - {{ $gs->title ?: 'SafeDev Technologies' }}" />
     <meta property="og:description" content="{{ $metaDesc }}" />
-    <meta property="og:image" content="https://www.creativedesign.com.bd/assets/images/logo/port.webp" />
+    <meta property="og:image" content="{{ url('assets/inqord/uploads/safedev-logo.png') }}" />
     <meta property="og:url" content="{{ url()->current() }}" />
     <meta property="og:type" content="website" />
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ __('Portfolio') }} - {{ $gs->title }}">
+    <meta name="twitter:title" content="{{ __('Portfolio') }} - {{ $gs->title ?: 'SafeDev Technologies' }}">
     <meta name="twitter:description" content="{{ $metaDesc }}">
-    <meta name="twitter:image" content="https://www.creativedesign.com.bd/assets/images/logo/port.webp">
+    <meta name="twitter:image" content="{{ url('assets/inqord/uploads/safedev-logo.png') }}">
 @endsection
 
 @section('contents')

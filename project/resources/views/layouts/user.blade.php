@@ -5,13 +5,13 @@
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-    	<meta name="author" content="safedev-technologies">
+    	<meta name="author" content="SafeDev Technologies">
     	<meta name="csrf-token" content="{{ csrf_token() }}">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 		<!-- Title -->
-		<title>{{ $gs->title ?? __('safedev-technologies') }}</title>
+		<title>{{ $gs->title ?? __('SafeDev Technologies') }}</title>
 		<!-- favicon -->
 		<link rel="shortcut icon" href="{{$gs->favicon ? asset_image('assets/images/'.$gs->favicon) : asset_image('assets/images/safedev-favicon.png')}}" type="image/x-icon">
 		<!-- Bootstrap -->
@@ -74,7 +74,7 @@
 					<div class="container-fluid">
 						<div class="d-flex justify-content-between align-self-center">
 							<a class="admin-logo" href="{{ route('admin.dashboard') }}">
-								<img src="{{$gs->logo ? asset_image('assets/images/logo/'.$gs->logo) : asset_image('assets/images/logo/safedev-logo.png')}}" alt="{{ $gs->title ?? 'safedev-technologies' }}">
+								<img src="{{$gs->logo ? asset_image('assets/images/logo/'.$gs->logo) : asset_image('assets/images/logo/safedev-logo.png')}}" alt="{{ $gs->title ?? 'SafeDev Technologies' }}">
 							</a>
 							<div class="menu-toggle-button">
 								<a class="nav-link" href="javascript:;" id="sidebarCollapse">

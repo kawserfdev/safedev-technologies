@@ -1,8 +1,8 @@
 {
     "general": {
-        "site_title": "safedev-technologies",
-        "meta_description": "safedev-technologies - IT Solutions, Software Development & Cybersecurity",
-        "meta_keywords": "safedev-technologies, IT solutions, software company website, web development, cybersecurity, IT services",
+        "site_title": "SafeDev Technologies",
+        "meta_description": "SafeDev Technologies is a software development company in Dhaka, Bangladesh building custom software, web apps, mobile apps, AI automation, SaaS products, and API & cloud solutions.",
+        "meta_keywords": "SafeDev Technologies, custom software development, web application development, mobile app development, AI automation solutions, SaaS development, API integration, cloud solutions, Dhaka Bangladesh",
         "logo": "uploads/safedev-logo.png",
         "footer_logo": "uploads/safedev-logo.png",
         "favicon": "uploads/safedev-favicon.png",
@@ -13,78 +13,42 @@
         "color_dark": "#1e1e1e",
         "color_grey": "#f7f5ef",
         "show_topbar": "1",
-        "email": "info@surokkhait.com",
-        "address_short": "House: Munshi Bari,Beside Nayar Hat High School,Borobari,Lalmonir Hat",
+        "email": "hello@safedevtech.com",
+        "address_short": "Dhaka, Bangladesh",
         "phone": "+8809697775391",
         "phone_link": "+8809697775391",
         "socials": [
             {
                 "icon": "flaticon-facebook",
                 "footer_icon": "fa fa-facebook",
-                "link": "https://web.facebook.com/surokkhait"
+                "link": "#"
             },
             {
                 "icon": "flaticon-instagram",
                 "footer_icon": "fa fa-instagram",
-                "link": "https://web.facebook.com/surokkhait"
+                "link": "#"
             },
             {
                 "icon": "flaticon-twitter",
                 "footer_icon": "flaticon-twitter",
-                "link": "https://web.facebook.com/surokkhait"
+                "link": "#"
             },
             {
-                "icon": "ti-pinterest",
-                "footer_icon": "ti-pinterest",
-                "link": "https://web.facebook.com/surokkhait"
+                "icon": "fa fa-linkedin",
+                "footer_icon": "fa fa-linkedin",
+                "link": "#"
             }
         ],
-        "quote_button": "Get a Quote",
-        "show_language": "1",
+        "show_login": "1",
+        "login_text": "Sign In",
+        "dashboard_text": "Dashboard",
+        "show_language": "0",
         "show_live_chat": "1",
         "tab_home": "Home",
         "tab_about": "About",
         "tab_services": "Services",
         "tab_work": "Work",
         "tab_contact": "Contact"
-    },
-    "hero": {
-        "enabled": "1",
-        "slides": [
-            {
-                "image": "uploads/slider-team.jpg",
-                "subtitle": "Software & IT Solutions",
-                "title": "Smart [software] that\ngrows your business",
-                "button_text": "Get a free consultation",
-                "button_link": "/freeconsultant",
-                "text": "Custom software, websites and mobile apps built by a dedicated team, so you can focus on running your business.",
-                "button2_text": "Our services",
-                "button2_link": "/service",
-                "mobile_image": "uploads/slider-team-mobile.jpg"
-            },
-            {
-                "image": "uploads/slider-security.jpg",
-                "subtitle": "Your Digital Security Partner",
-                "title": "Keep your business data\n[safe & secure] 24/7",
-                "button_text": "Secure my business",
-                "button_link": "/contact",
-                "text": "Network security, data backup and round-the-clock monitoring that protect your business from cyber threats.",
-                "button2_text": "Learn more",
-                "button2_link": "/service",
-                "mobile_image": "uploads/slider-security-mobile.jpg"
-            },
-            {
-                "image": "uploads/slider-webdesign.jpg",
-                "subtitle": "Web & App Design",
-                "title": "Websites & apps that\nwin [more customers]",
-                "button_text": "View our work",
-                "button_link": "/portfolio",
-                "text": "Modern, fast and mobile-friendly websites and apps that turn your visitors into loyal, paying customers.",
-                "button2_text": "See pricing",
-                "button2_link": "/priceing",
-                "mobile_image": "uploads/slider-webdesign-mobile.jpg"
-            }
-        ]
     },
     "menu": {
         "items": [
@@ -96,124 +60,172 @@
             {
                 "label": "About",
                 "url": "/about",
-                "submenu": "About Us | /about\nOur Services | /service\nWebsite Packages | /priceing\nOur Team | /team\nPortfolio | /portfolio"
+                "submenu": "About SafeDev Technologies | /about\nWhat We Build | /service\nPricing & Packages | /priceing\nOur Team | /team\nPortfolio | /portfolio"
             },
             {
-                "label": "Domain",
-                "url": "/domain-search",
+                "label": "Services",
+                "url": "/service",
+                "submenu": "Custom Software Development | /service\nWeb Application Development | /service\nMobile App Development | /service\nAI & Automation Solutions | /service\nSaaS & Digital Product Development | /service\nAPI Integration & Cloud Solutions | /service"
+            },
+            {
+                "label": "Portfolio",
+                "url": "/portfolio",
                 "submenu": ""
             },
             {
-                "label": "Hosting",
-                "url": "/hosting/Shared",
-                "submenu": "Shared Hosting | /hosting/Shared\nReseller Hosting | /hosting/Reseller\nVPS Hosting | /hosting/VPS"
-            },
-            {
-                "label": "Themes",
-                "url": "/themes",
-                "submenu": ""
-            },
-            {
-                "label": "Courses",
-                "url": "/courses",
+                "label": "Pricing",
+                "url": "/priceing",
                 "submenu": ""
             },
             {
                 "label": "Contact",
                 "url": "/contact",
-                "submenu": ""
+                "submenu": "Start a Conversation | /contact\nFree Consultation | /freeconsultant"
             }
         ],
         "mega_image": "images/menu_banner.png",
-        "mega_title": "Reliable and Trustworthy\nIT consulting for you.",
-        "mega_button": "contact us",
+        "mega_title": "Focus on growth.\nLeave technology to us.",
+        "mega_button": "Start a conversation",
         "mega_link": "/contact"
     },
-    "footer": {
-        "newsletter_pre": "Get exclusive updates",
-        "newsletter_title": "Sign up to receive our newsletter",
-        "newsletter_placeholder": "Email addess..",
-        "newsletter_button": "Get started",
-        "about": "Looking for a modern website, promotional video, or rock-solid cyber security? Look no further! safedev-technologies brings you complete, cutting-edge solutions to grow and protect your business online.",
-        "col1_title": "Our solutions",
-        "col1_links": "Cloud solutions | /service\nCyber security | /service\nData security | /service\nData security | /service\nNetwork security | /service\nSecure data backup | /service\nData migration | /service",
-        "col2_title": "Community",
-        "col2_links": "Company profile | /about\nHelp center | /contact\nProjects | /portfolio\nPlans and pricing | /priceing\nLatest blogs | #",
-        "address_title": "Address",
-        "address": "House#09, Road#08, South Gazirchat, Ashulia, Savar,Dhaka, Bangladesh",
-        "hours_title": "Opening hours",
-        "hours": "Week days | 11.00  Am- 05:00 PM\nSaturday | 11.00 Am - 05:00 PM",
-        "copyright_before": "Copyright © 2020-2026",
-        "copyright_name": "safedev-technologies",
-        "copyright_link": "https://surokkhait.com/",
-        "copyright_after": ". All rights reserved.",
-        "legal_links": "Term & Conditions | #\nPrivacy | #\nLegal | #"
-    },
-    "testimonials": {
+    "hero": {
         "enabled": "1",
-        "subtitle": "Testimonial",
-        "title": "See what our\n[customers] are saying",
-        "text": "Working with this team completely transformed our digital presence. Their attention to detail, fast delivery, and reliable support exceeded every expectation we had from start to finish.",
-        "review_logo": "images/review-logo.png",
-        "rating_image": "images/rating.png",
-        "score": "Trust score 4.5",
-        "items": [
+        "slides": [
             {
-                "quote": "\"Choosing safedev-technologies was the best decision for our growth. Their expertise and personalized approach truly exceeded all our expectations.\"",
-                "name": "Hardin smith",
-                "role": "Product manager",
-                "photo": "images/testimonial/testimonial02.jpg"
+                "image": "uploads/slider-team.jpg",
+                "mobile_image": "uploads/slider-team-mobile.jpg",
+                "subtitle": "SafeDev Technologies • Dhaka, Bangladesh",
+                "title": "Focus on growth.\nLeave [technology] to us.",
+                "text": "Reliable custom software, web applications, and automation for startup founders, CEOs, CTOs, and business owners—without building a full in-house engineering team.",
+                "button_text": "Start a conversation",
+                "button_link": "/contact",
+                "button2_text": "What we build",
+                "button2_link": "/service"
             },
             {
-                "quote": "\"Partnering with safedev-technologies completely transformed our online presence. Their innovative solutions and dedicated support helped us scale much faster.\"",
-                "name": "Issabella Roberts",
-                "role": "IT technical",
-                "photo": "images/testimonial/testimonial01.jpg"
+                "image": "uploads/slider-webdesign.jpg",
+                "mobile_image": "uploads/slider-webdesign-mobile.jpg",
+                "subtitle": "From MVP to Ongoing Iteration",
+                "title": "Technology built to\n[move your business] forward",
+                "text": "Clear scope before we start, honest timelines in plain language, and regular progress updates you never have to chase.",
+                "button_text": "Free consultation",
+                "button_link": "/freeconsultant",
+                "button2_text": "Explore our work",
+                "button2_link": "/portfolio"
             },
             {
-                "quote": "\"Hiring safedev-technologies was a total game-changer for our business. Their attention to detail and reliable service set them apart.\"",
-                "name": "Denial richard",
-                "role": "CEO of themetechmount",
-                "photo": "images/testimonial/testimonial03.jpg"
+                "image": "uploads/slider-security.jpg",
+                "mobile_image": "uploads/slider-security-mobile.jpg",
+                "subtitle": "AI, SaaS & Cloud Engineering",
+                "title": "Software tailored to how\nyour business [actually operates]",
+                "text": "Replace manual processes that no longer scale with fast, secure systems, API integrations, and post-launch technical support.",
+                "button_text": "View solutions",
+                "button_link": "/service",
+                "button2_text": "About us",
+                "button2_link": "/about"
             }
         ]
     },
-    "process": {
+    "about": {
         "enabled": "1",
-        "subtitle": "Working process",
-        "title": "Explore our best\nproven work [procedure]",
-        "text": "Our creative team designs modern, user-friendly interfaces and interactive prototypes that align perfectly with your brand identity and user needs.",
-        "button_text": "Explore more",
-        "button_link": "/contact",
-        "steps": [
+        "features": [
             {
-                "image": "images/single-img-6.jpg",
-                "title": "Assessment and Planning",
-                "text": "In this initial step, the focus is on\nunderstanding the specific needs with"
+                "icon": "flaticon-personal-information",
+                "title": "Clear Scope & Timelines",
+                "text": "Plain-language timelines and progress updates you never chase."
             },
             {
-                "image": "images/single-img-7.jpg",
-                "title": "Solution and development",
-                "text": "With a plan in place, the development and\nimplementation process begins."
+                "icon": "flaticon-expertise",
+                "title": "Business-First Engineering",
+                "text": "Technology chosen for your business case, not novelty."
             },
             {
-                "image": "images/single-img-8.jpg",
-                "title": "Support and Optimization",
-                "text": "After the solution is deployed, ongoing are\nessential long-term success."
+                "icon": "flaticon-user-groups",
+                "title": "Reliable Tech Partner",
+                "text": "Smooth customer experiences and ongoing post-launch support."
             }
         ],
-        "marquee": "Ready to collaborate?\nContact our SaaS startup team\nConnect with confidence"
+        "image": "images/single-img-5.jpg",
+        "subtitle": "About SafeDev Technologies",
+        "title": "Focus on growth.\nLeave [technology] to us.",
+        "text": "SafeDev Technologies is a software development company based in Dhaka, Bangladesh, working with startup founders, CEOs, CTOs and business owners internationally who need reliable technology built — without having to build and manage a full in-house engineering team.\n\nMost of our conversations start when a business is ready to grow, but technology is slowing it down: a manual process that no longer scales, a product idea that needs a first working version, or a system that no longer reflects the quality of the business behind it.",
+        "points": [
+            {
+                "title": "MVP to Ongoing Iteration",
+                "text": "Product support, automation and system integrations"
+            },
+            {
+                "title": "Long-Term Tech Partner",
+                "text": "Ongoing maintenance, improvement and support after launch"
+            }
+        ],
+        "call_title": "Start a conversation:",
+        "call_phone": "+8809697775391",
+        "call_note": "Or email hello@safedevtech.com"
+    },
+    "services": {
+        "enabled": "1",
+        "subtitle": "What we build",
+        "title": "Technology built to help\nyour business [scale]",
+        "items": [
+            {
+                "image": "images/service/service1.svg",
+                "title": "Custom Software Development",
+                "text": "Tailored internal systems that replace manual workflows no longer built to scale.",
+                "link": "/service",
+                "button": "Explore service"
+            },
+            {
+                "image": "images/service/service2.svg",
+                "title": "Web Application Development",
+                "text": "Fast, secure web applications and websites built to evolve with your business.",
+                "link": "/service",
+                "button": "Explore service"
+            },
+            {
+                "image": "images/service/service3.svg",
+                "title": "Mobile App Development",
+                "text": "Reliable mobile apps engineered for smooth customer experiences and steady growth.",
+                "link": "/service",
+                "button": "Explore service"
+            },
+            {
+                "image": "images/service/service4.svg",
+                "title": "AI & Automation Solutions",
+                "text": "Smart business automation that removes repetitive work and saves your team time.",
+                "link": "/service",
+                "button": "Explore service"
+            },
+            {
+                "image": "images/service/service5.svg",
+                "title": "SaaS & Digital Product Development",
+                "text": "Startup product engineering from a working MVP through continuous iteration.",
+                "link": "/service",
+                "button": "Explore service"
+            },
+            {
+                "image": "images/service/service6.svg",
+                "title": "API Integration & Cloud Solutions",
+                "text": "Clean system integrations and scalable cloud architecture that keep data flowing.",
+                "link": "/service",
+                "button": "Explore service"
+            }
+        ],
+        "bottom_text": "Unsure what to build first? Explore our",
+        "bottom_link_text": "Services",
+        "bottom_link": "/service",
+        "bottom_after": "or email hello@safedevtech.com for honest next steps."
     },
     "clients": {
         "enabled": "1",
         "verify_image": "images/verify.png",
         "star_image": "images/star.png",
-        "review_title": "5000+ Client reviews",
-        "title": "Highly acclaimed company",
-        "text": "Trusted by businesses across industries, we are recognized for delivering secure, high-performing digital solutions with unmatched quality and dedicated customer support.",
-        "button_text": "Request an estimate",
+        "review_title": "International Engineering Partner",
+        "title": "Trusted by Founders, CEOs & CTOs",
+        "text": "Whether you are modernising an existing system, replacing manual work, or shipping a first working version, we respond with honest next steps—even when a simpler solution is the better fit.",
+        "button_text": "Start a conversation",
         "button_link": "/contact",
-        "brands_title": "Trusted by leading brands",
+        "brands_title": "Built for growing teams worldwide",
         "logos": [
             {
                 "image": "uploads/20261117_154420_capzxdvp.png",
@@ -249,41 +261,211 @@
             }
         ]
     },
-    "about": {
+    "process": {
         "enabled": "1",
+        "subtitle": "How we work",
+        "title": "Clear scope, honest timelines,\n[invisible reliability]",
+        "text": "Technology choices made for your business case—not for novelty. We tell you when a simpler solution is the better one, even if it means a smaller project for us.",
+        "button_text": "Start a conversation",
+        "button_link": "/contact",
+        "steps": [
+            {
+                "image": "images/single-img-6.jpg",
+                "title": "Clear Scope & Honest Next Steps",
+                "text": "Tell us where technology is holding your business back.\nWe define clear scope and plain-language timelines up front."
+            },
+            {
+                "image": "images/single-img-7.jpg",
+                "title": "Focused Engineering & Updates",
+                "text": "From MVP to full custom builds, get regular progress updates\nyou do not have to chase."
+            },
+            {
+                "image": "images/single-img-8.jpg",
+                "title": "Maintenance & Ongoing Support",
+                "text": "After launch, we stay with ongoing improvement, automation,\nand technical support as you grow."
+            }
+        ],
+        "marquee": "Focus on Growth. Leave Technology to Us.\nSafeDev Technologies • Dhaka, Bangladesh\nhello@safedevtech.com"
+    },
+    "projects": {
+        "enabled": "1",
+        "subtitle": "What we help with",
+        "title": "Systems engineered to remove\nbottlenecks & [ship faster]",
+        "read_more": "View work",
+        "items": [
+            {
+                "image": "images/portfolio/portfolio-01.png",
+                "category": "Custom Software",
+                "title": "Operations & Workflow Platforms",
+                "link": "/portfolio"
+            },
+            {
+                "image": "images/portfolio/portfolio-02.png",
+                "category": "SaaS & MVP",
+                "title": "Startup Product Launches",
+                "link": "/portfolio"
+            },
+            {
+                "image": "images/portfolio/portfolio-05.jpg",
+                "category": "Web Applications",
+                "title": "Fast, Secure Web Systems",
+                "link": "/portfolio"
+            },
+            {
+                "image": "images/portfolio/portfolio-06.jpg",
+                "category": "AI & Automation",
+                "title": "Business Process Automation",
+                "link": "/portfolio"
+            },
+            {
+                "image": "images/portfolio/portfolio-04.png",
+                "category": "API & Cloud",
+                "title": "System & Payment Integrations",
+                "link": "/portfolio"
+            },
+            {
+                "image": "images/portfolio/portfolio-07.png",
+                "category": "Mobile Apps",
+                "title": "Cross-Platform Customer Apps",
+                "link": "/portfolio"
+            }
+        ]
+    },
+    "testimonials": {
+        "enabled": "1",
+        "subtitle": "Partner feedback",
+        "title": "Why leaders trust\n[SafeDev Technologies]",
+        "text": "When your internal team is stretched too thin or manual systems slow growth down, having a transparent engineering partner makes all the difference.",
+        "review_logo": "images/review-logo.png",
+        "rating_image": "images/rating.png",
+        "score": "Client Rating 4.9/5",
+        "items": [
+            {
+                "quote": "\"SafeDev Technologies gave us a clear scope from day one, shipped our first working MVP on time, and never forced unnecessary complexity.\"",
+                "name": "Tariq Mahmud",
+                "role": "Startup Founder",
+                "photo": "images/testimonial/testimonial02.jpg"
+            },
+            {
+                "quote": "\"We never had to chase them for updates. They replaced three brittle manual workflows with one reliable web platform and automated reporting.\"",
+                "name": "Nadia Rahman",
+                "role": "Operations Director",
+                "photo": "images/testimonial/testimonial01.jpg"
+            },
+            {
+                "quote": "\"They recommended a simpler integration that saved us months of build time and budget. Rare honesty from a software partner.\"",
+                "name": "Daniel Richards",
+                "role": "Product & Tech Lead",
+                "photo": "images/testimonial/testimonial03.jpg"
+            }
+        ]
+    },
+    "cta": {
+        "enabled": "1",
+        "title": "Planning a product or modernising a system?\nLet’s [start a conversation]",
         "features": [
             {
+                "icon": "flaticon-settings",
+                "title": "Honest next steps, no pressure"
+            },
+            {
+                "icon": "flaticon-clock",
+                "title": "Plain-language timelines"
+            },
+            {
                 "icon": "flaticon-personal-information",
-                "title": "Trusted services",
-                "text": "Providing trusted IT services with a proven track record of reliability."
-            },
-            {
-                "icon": "flaticon-user-groups",
-                "title": "Dedicated members",
-                "text": "Driven by a team of dedicated professionals committed."
-            },
-            {
-                "icon": "flaticon-expertise",
-                "title": "18+ Year experience",
-                "text": "Delivering reliable IT services backed by 18+ years of industry experience."
+                "title": "Post-launch maintenance & support"
             }
         ],
-        "image": "images/single-img-5.jpg",
-        "subtitle": "About us",
-        "title": "Leading with [technology] delivering with trust.",
-        "text": "At safedev-technologies, we provide reliable web development, software, and cybersecurity services tailored to protect your data and accelerate your business growth.",
-        "points": [
+        "button1_text": "What we build",
+        "button1_link": "/service",
+        "button2_text": "Start a conversation",
+        "button2_link": "/contact"
+    },
+    "blog": {
+        "enabled": "1",
+        "subtitle": "Insights & updates",
+        "title": "Latest engineering & product\n[articles]",
+        "by_text": "By",
+        "items": [
             {
-                "title": "Dedicated 24/7 support",
-                "text": "Round-the-clock technical assistance whenever you need."
+                "image": "images/blog/blog01.jpg",
+                "title": "How startups move from idea to a first working MVP without overbuilding",
+                "categories": "SaaS, Startups",
+                "author": "SafeDev Team",
+                "author_photo": "images/testimonial/testimonial02.jpg",
+                "time": "Recent",
+                "link": "/blog"
             },
             {
-                "title": "Agile & fast working",
-                "text": "Rapid project execution with flexible, modern workflows."
+                "image": "images/blog/blog06.jpg",
+                "title": "Replacing manual workflows with practical business automation",
+                "categories": "AI & Automation",
+                "author": "SafeDev Team",
+                "author_photo": "images/testimonial/testimonial02.jpg",
+                "time": "Recent",
+                "link": "/blog"
+            },
+            {
+                "image": "images/blog/blog03.jpg",
+                "title": "Choosing the right architecture for long-term web application growth",
+                "categories": "Web Apps, Cloud",
+                "author": "SafeDev Team",
+                "author_photo": "images/testimonial/testimonial02.jpg",
+                "time": "Recent",
+                "link": "/blog"
             }
-        ],
-        "call_title": "Call to ask any question:",
-        "call_phone": "01925286359",
-        "call_note": "Around-the-Clock service available"
+        ]
+    },
+    "footer": {
+        "newsletter_pre": "Start a conversation",
+        "newsletter_title": "Focus on growth. Leave technology to us.",
+        "newsletter_placeholder": "Your email address..",
+        "newsletter_button": "Subscribe",
+        "about": "SafeDev Technologies is a software development company based in Dhaka, Bangladesh, helping founders, CEOs, CTOs, and businesses build custom software, web & mobile apps, AI automation, and SaaS systems.",
+        "col1_title": "What we build",
+        "col1_links": "Custom Software Development | /service\nWeb Application Development | /service\nMobile App Development | /service\nAI & Automation Solutions | /service\nSaaS & Digital Product Development | /service\nAPI Integration & Cloud Solutions | /service",
+        "col2_title": "Company",
+        "col2_links": "About Us | /about\nFree Consultation | /freeconsultant\nPortfolio | /portfolio\nPricing | /priceing\nContact Us | /contact\nBlog | /blog",
+        "address_title": "Headquarters & Email",
+        "address": "Dhaka, Bangladesh\nhello@safedevtech.com",
+        "hours_title": "Support & Hours",
+        "hours": "Sun – Thu | 10:00 AM – 07:00 PM (BST)\nResponse time | Within 1 business day",
+        "copyright_before": "© {year}",
+        "copyright_name": "SafeDev Technologies",
+        "copyright_link": "/",
+        "copyright_after": ". Focus on Growth. Leave Technology to Us.",
+        "legal_links": "Terms of Service | /terms-of-service\nPrivacy Policy | /privacy-policy\nData Deletion | /data-deletion"
+    },
+    "quote": {
+        "title": "Start a conversation with SafeDev Technologies.",
+        "text": "Tell us where technology is holding your business back. We will respond with honest next steps — whether that ends up being a project with us or not.",
+        "start_options": "Immediately\n1-3 months\nJust exploring",
+        "services": "Custom Software Development\nWeb Application Development\nMobile App Development\nAI & Automation Solutions\nSaaS & Digital Product Development\nAPI Integration & Cloud Solutions",
+        "budgets": "Under $2,500\n$2,500 - $10,000\n$10,000 - $25,000\nAbove $25,000",
+        "l_first": "Your name *",
+        "p_first": "Your first name",
+        "l_email": "Your email *",
+        "p_email": "hello@yourcompany.com",
+        "l_last": "Last name *",
+        "p_last": "Your last name",
+        "l_company": "Company name",
+        "p_company": "Your company",
+        "l_phone": "Your number *",
+        "p_phone": "Phone or WhatsApp number",
+        "l_website": "Current website or product URL (optional)",
+        "p_website": "https://",
+        "l_start": "Target timeline",
+        "p_start": "Select timeline",
+        "l_services": "What do you want to build?",
+        "l_items": "Key goals or features",
+        "p_items": "e.g. Customer portal, MVP, ERP automation",
+        "l_budget": "Estimated budget",
+        "p_budget": "Select your budget",
+        "l_message": "Where is technology holding your business back?",
+        "p_message": "Share your goals or challenges...",
+        "btn_next": "Next",
+        "btn_prev": "Previous",
+        "btn_submit": "Submit"
     }
 }

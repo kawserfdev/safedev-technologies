@@ -10,7 +10,7 @@
     <div class="container">
         <div class="auth-iq-wrap wow fadeInUp">
             <aside class="auth-iq-brand">
-                <a href="{{ url('/') }}" class="auth-iq-logo"><img src="{{ $iq->img($g['logo']) }}" alt="{{ $gs->title ?? 'safedev-technologies' }}">@if (str_contains((string) ($g['logo'] ?? ''), 'safedev'))<span>{{ $g['site_title'] ?: 'safedev-technologies' }}</span>@endif</a>
+                <a href="{{ url('/') }}" class="auth-iq-logo"><img src="{{ $iq->img($g['logo']) }}" alt="{{ $gs->title ?? 'SafeDev Technologies' }}">@if (str_contains((string) ($g['logo'] ?? ''), 'safedev'))<span>{{ $g['site_title'] ?: 'SafeDev Technologies' }}</span>@endif</a>
                 <div class="section-title-block">
                     <div class="subtitle-wrapper"><div class="subtitle"><h2 class="text-white">Secure client area</h2></div></div>
                     <div class="section-title"><h3 class="title">Everything you need, <span>in one dashboard</span></h3></div>

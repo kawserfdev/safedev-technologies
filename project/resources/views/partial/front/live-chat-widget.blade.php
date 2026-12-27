@@ -47,6 +47,7 @@
   animation: lcPulse 2.4s ease-in-out infinite;
 }
 #lc-root.is-open #lc-launcher-label{ display:none !important; }
+@media (max-width: 991px){ #lc-launcher-label{ display:none !important; } }
 #lc-launcher-label small{
   display:block; font-size:11px; font-weight:500; color:var(--lc-muted); margin-top:2px;
 }

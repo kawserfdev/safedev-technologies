@@ -1,12 +1,15 @@
 ---
-version: "1.0.0"
-name: "safedev-technologies"
+version: "1.1.0"
+name: "SafeDev Technologies"
 ---
 
-# safedev-technologies Design System
+# SafeDev Technologies Design System
 
 ## Brand Identity
-- **Company & Project Name**: `safedev-technologies`
+- **Company Name**: `SafeDev Technologies`
+- **Tagline**: `Focus on growth. Leave technology to us.`
+- **Location**: `Dhaka, Bangladesh`
+- **Contact Email**: `hello@safedevtech.com`
 - **Logo Mark**: Geometric lightning-S emblem in Amber Gold (`#fec418`) on Deep Charcoal (`#1e1e1e`), stored at:
   - `assets/inqord/uploads/safedev-logo.png` (512x512 primary header/footer/dashboard logo)
   - `assets/inqord/uploads/safedev-favicon.png` (512x512 favicon)
@@ -20,7 +23,7 @@ name: "safedev-technologies"
 |---|---|---|---|
 | `--base-skin` / `--primary-color` | `#fec418` | Primary brand accent, filled CTA buttons, active highlights | Use `--base-dark` (`#1e1e1e`) text on `#fec418` (10.42:1) |
 | `--primary-hover` | `#e5ab00` | Hover state for filled primary surfaces | Use `--base-dark` (`#1e1e1e`) text (8.06:1) |
-| `--primary-ink` | `#946600` | Accent text, links, kickers, and icons on light/white surfaces | 5.05:1 on `#ffffff`, 4.63:1 on `#f7f5ef` |
+| `--primary-ink` / `--base-skin-ink` | `#946600` | Accent text, links, kickers, and icons on light/white surfaces | 5.05:1 on `#ffffff`, 4.63:1 on `#f7f5ef` |
 | `--primary-ink-hover` | `#734f00` | Hover state for accent text/links on light surfaces | 7.45:1 on `#ffffff` |
 | `--base-dark` / `--dark-bg` | `#1e1e1e` | Header, footer, dark sections, headings, dark buttons | `#ffffff` text (16.67:1), `#fec418` accent text (10.42:1) |
 | `--dark-elevated` | `#2b2b2b` | Dark cards, hover surfaces, secondary dark panels | `#ffffff` text (14.1:1) |

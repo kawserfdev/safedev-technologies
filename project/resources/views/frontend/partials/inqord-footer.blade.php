@@ -45,7 +45,7 @@
                     <a class="d-inline-flex align-items-center" style="gap: 12px;" href="{{ url('/') }}" title="{{ $g['site_title'] }}">
                       <img src="{{ $iq->img($g['footer_logo']) }}" alt="{{ $g['site_title'] }}">
                       @if (str_contains((string) ($g['footer_logo'] ?? ''), 'safedev'))
-                        <span class="brand-wordmark">{{ $g['site_title'] ?: 'safedev-technologies' }}</span>
+                        <span class="brand-wordmark">{{ $g['site_title'] ?: 'SafeDev Technologies' }}</span>
                       @endif
                     </a>
                   </div>

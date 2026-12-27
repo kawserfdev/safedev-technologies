@@ -33,7 +33,7 @@ class DigitalProductOrderMailService
 
         try {
             $gs = GeneralSettings::first();
-            $site = $gs->title ?? config('app.name', 'safedev-technologies');
+            $site = $gs->title ?? config('app.name', 'SafeDev Technologies');
             $productName = $order->productDisplayName();
 
             $access = $order->managedAccess();

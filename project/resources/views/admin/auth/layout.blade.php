@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex, nofollow">
-    <title>@yield('title') | {{ $gs->title ?? 'safedev-technologies' }}</title>
+    <title>@yield('title') | {{ $gs->title ?? 'SafeDev Technologies' }}</title>
     <link rel="shortcut icon" href="{{ $gs->favicon ? asset_image('assets/images/'.$gs->favicon) : asset_image('assets/images/safedev-favicon.png') }}" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -89,8 +89,8 @@
 <div class="auth">
     <aside class="auth__aside">
         <div class="auth__brand">
-            <img src="{{ $gs->logo ? asset_image('assets/images/logo/'.$gs->logo) : asset_image('assets/images/logo/safedev-logo.png') }}" alt="{{ $gs->title ?? 'safedev-technologies' }}">
-            <span>{{ $gs->title ?: 'safedev-technologies' }}</span>
+            <img src="{{ $gs->logo ? asset_image('assets/images/logo/'.$gs->logo) : asset_image('assets/images/logo/safedev-logo.png') }}" alt="{{ $gs->title ?? 'SafeDev Technologies' }}">
+            <span>{{ $gs->title ?: 'SafeDev Technologies' }}</span>
         </div>
         <div class="auth__hero">
             <h1>অ্যাডমিন কন্ট্রোল প্যানেল</h1>
@@ -101,13 +101,13 @@
                 <div class="auth__feat"><i class="fa fa-cogs"></i><div><b>পূর্ণ নিয়ন্ত্রণ</b><span>সেটিংস, ইউজার ও সার্ভিস এক ড্যাশবোর্ডে</span></div></div>
             </div>
         </div>
-        <div class="auth__copy">© {{ date('Y') }} {{ $gs->title ?: 'safedev-technologies' }}। সর্বস্বত্ব সংরক্ষিত।</div>
+        <div class="auth__copy">© {{ date('Y') }} {{ $gs->title ?: 'SafeDev Technologies' }}। সর্বস্বত্ব সংরক্ষিত।</div>
     </aside>
 
     <main class="auth__main">
         <div class="card">
             <div class="card__logo">
-                <img src="{{ $gs->logo ? asset_image('assets/images/logo/'.$gs->logo) : asset_image('assets/images/logo/safedev-logo.png') }}" alt="{{ $gs->title ?? 'safedev-technologies' }}">
+                <img src="{{ $gs->logo ? asset_image('assets/images/logo/'.$gs->logo) : asset_image('assets/images/logo/safedev-logo.png') }}" alt="{{ $gs->title ?? 'SafeDev Technologies' }}">
             </div>
             <div class="alert" id="alertBox" role="alert"><i class="fa"></i><span></span></div>
             @yield('content')

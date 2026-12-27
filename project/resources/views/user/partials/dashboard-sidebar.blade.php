@@ -13,7 +13,7 @@
         <a href="{{ url('/') }}" class="d-inline-flex align-items-center" style="gap: 10px;">
             <img src="{{ $iq->img($g['logo']) }}" alt="{{ $g['site_title'] }}">
             @if (str_contains((string) ($g['logo'] ?? ''), 'safedev'))
-                <span class="db-brand-wordmark">{{ $g['site_title'] ?: 'safedev-technologies' }}</span>
+                <span class="db-brand-wordmark">{{ $g['site_title'] ?: 'SafeDev Technologies' }}</span>
             @endif
         </a>
         <button type="button" class="db-icon-btn db-collapse-btn d-none d-lg-inline-flex" data-db-collapse aria-label="Collapse menu" title="Collapse menu"><i class="fa-solid fa-angles-left"></i></button>

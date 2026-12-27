@@ -1,7 +1,7 @@
 @extends('layouts.front')
 
 @php
-    $metaDesc = 'Meet the experienced and skilled team members behind safedev-technologies.';
+    $metaDesc = 'Meet the experienced software engineers and product team behind SafeDev Technologies in Dhaka, Bangladesh.';
 
     $iq ??= app(\App\Services\InqordHomeContent::class);
     $ia ??= fn ($p) => url('assets/inqord/' . $p);
@@ -11,22 +11,22 @@
 @endphp
 
 @section('meta')
-    <title>{{ __('Our Team') }} - {{ $gs->title }}</title>
+    <title>{{ __('Our Team') }} - {{ $gs->title ?: 'SafeDev Technologies' }}</title>
     <meta name="description" content="{{ $metaDesc }}">
-    <meta name="keywords" content="our team,team,meet the team,safedev-technologies,creativedesign.com.bd">
-    <meta name="author" content="{{ $gs->title }}">
+    <meta name="keywords" content="our team, software engineers, SafeDev Technologies, Dhaka Bangladesh">
+    <meta name="author" content="{{ $gs->title ?: 'SafeDev Technologies' }}">
     <link rel="canonical" href="{{ url()->current() }}">
 
-    <meta property="og:title" content="{{ __('Our Team') }} - {{ $gs->title }}" />
+    <meta property="og:title" content="{{ __('Our Team') }} - {{ $gs->title ?: 'SafeDev Technologies' }}" />
     <meta property="og:description" content="{{ $metaDesc }}" />
-    <meta property="og:image" content="https://www.creativedesign.com.bd/assets/images/logo/team.png" />
+    <meta property="og:image" content="{{ url('assets/inqord/uploads/safedev-logo.png') }}" />
     <meta property="og:url" content="{{ url()->current() }}" />
     <meta property="og:type" content="website" />
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ __('Our Team') }} - {{ $gs->title }}">
+    <meta name="twitter:title" content="{{ __('Our Team') }} - {{ $gs->title ?: 'SafeDev Technologies' }}">
     <meta name="twitter:description" content="{{ $metaDesc }}">
-    <meta name="twitter:image" content="https://www.creativedesign.com.bd/assets/images/logo/team.png">
+    <meta name="twitter:image" content="{{ url('assets/inqord/uploads/safedev-logo.png') }}">
 @endsection
 
 @push('styles')
@@ -44,10 +44,10 @@
     .cdt-page .cdt-share-btn {
         width: 46px; height: 46px; border: 0; border-radius: 50%; cursor: pointer;
         display: flex; align-items: center; justify-content: center;
-        background: var(--base-skin); color: var(--base-white); font-size: 16px; transition: background-color .3s ease;
+        background: var(--base-skin); color: var(--base-dark); font-size: 16px; transition: background-color .3s ease, color .3s ease;
     }
     .cdt-page .cdt-share:hover .cdt-share-btn,
-    .cdt-page .cdt-share:focus-within .cdt-share-btn { background: var(--base-dark); }
+    .cdt-page .cdt-share:focus-within .cdt-share-btn { background: var(--base-dark); color: var(--base-skin); }
     .cdt-page .cdt-social {
         position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translate(-50%, 10px);
         display: flex; flex-direction: column; gap: 8px; list-style: none; margin: 0; padding: 0 !important;
@@ -58,9 +58,9 @@
     .cdt-page .cdt-social a {
         width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
         background: var(--base-white); color: var(--base-dark); font-size: 14px;
-        box-shadow: 0 8px 20px rgba(0, 23, 70, .15); transition: all .3s ease;
+        box-shadow: 0 8px 20px rgba(30, 30, 30, .15); transition: all .3s ease;
     }
-    .cdt-page .cdt-social a:hover { background: var(--base-skin); color: var(--base-white); }
+    .cdt-page .cdt-social a:hover { background: var(--base-skin); color: var(--base-dark); }
     .cdt-page .cdt-empty { padding: 50px 30px; border-radius: 15px; background: var(--base-grey); text-align: center; }
 
     .cdt-page .cdt-about-img img { width: 100%; object-fit: cover; }
