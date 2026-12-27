@@ -8,6 +8,10 @@ class AddCacheSignalToStolenDomains extends Migration
 {
     public function up()
     {
+        if (!Schema::hasTable('stolen_domains')) {
+            return;
+        }
+
         Schema::table('stolen_domains', function (Blueprint $table) {
             // Cache bust signal token — admin এটা regenerate করলে client cache clear হবে
             $table->string('cache_signal', 64)->nullable()->after('status')

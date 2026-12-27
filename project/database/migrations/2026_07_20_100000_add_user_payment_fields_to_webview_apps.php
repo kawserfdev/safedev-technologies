@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (!Schema::hasTable('generalsettings')) {
+            return;
+        }
+
         Schema::table('webview_apps', function (Blueprint $table) {
             if (!Schema::hasColumn('webview_apps', 'user_id')) {
                 $table->unsignedBigInteger('user_id')->nullable()->after('id');

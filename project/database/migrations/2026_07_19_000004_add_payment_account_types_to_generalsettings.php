@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (!Schema::hasTable('generalsettings')) {
+            return;
+        }
+
         Schema::table('generalsettings', function (Blueprint $table) {
             foreach (['bkash', 'nagad', 'rocket'] as $provider) {
                 $col = "payment_{$provider}_account_type";

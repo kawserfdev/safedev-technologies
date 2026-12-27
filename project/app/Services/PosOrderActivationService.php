@@ -53,6 +53,10 @@ class PosOrderActivationService
             return $order;
         }
 
+        if (\Illuminate\Support\Facades\DB::connection()->getDriverName() === 'pgsql') {
+            return Order::where('support_note', 'LIKE', '%"txn_id":"' . addslashes($invoiceId) . '"%')->first();
+        }
+
         return Order::whereRaw(
             'JSON_UNQUOTE(JSON_EXTRACT(support_note, "$.txn_id")) = ?',
             [$invoiceId]

@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (!Schema::hasTable('products')) {
+            return;
+        }
+
         Schema::table('products', function (Blueprint $table) {
             if (!Schema::hasColumn('products', 'subscription_ns1')) {
                 $table->string('subscription_ns1')->nullable()->after('price_yearly');

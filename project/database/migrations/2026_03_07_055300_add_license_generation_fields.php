@@ -8,6 +8,10 @@ class AddLicenseGenerationFields extends Migration
 {
     public function up()
     {
+        if (!Schema::hasTable('generalsettings')) {
+            return;
+        }
+
         // users টেবিলে free_license_generation কলাম যোগ করা
         Schema::table('users', function (Blueprint $table) {
             $table->boolean('free_license_generation')->default(false)->after('api_key')

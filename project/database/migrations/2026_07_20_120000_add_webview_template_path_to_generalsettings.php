@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (!Schema::hasTable('generalsettings')) {
+            return;
+        }
+
         Schema::table('generalsettings', function (Blueprint $table) {
             if (!Schema::hasColumn('generalsettings', 'webview_template_path')) {
                 $table->string('webview_template_path', 255)->nullable();

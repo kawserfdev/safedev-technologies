@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (!Schema::hasTable('generalsettings')) {
+            return;
+        }
+
         Schema::table('generalsettings', function (Blueprint $table) {
             if (!Schema::hasColumn('generalsettings', 'webview_build_driver')) {
                 $table->string('webview_build_driver', 20)->nullable()->default('local');

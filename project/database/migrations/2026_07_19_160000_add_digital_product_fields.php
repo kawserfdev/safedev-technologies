@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (!Schema::hasTable('products')) {
+            return;
+        }
+
         Schema::table('products', function (Blueprint $table) {
             $table->boolean('is_digital')->default(false)->after('status');
             $table->string('google_drive_file_id')->nullable()->after('is_digital');

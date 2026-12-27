@@ -9,6 +9,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (!Schema::hasTable('product_orders')) {
+            return;
+        }
+
         Schema::table('product_orders', function (Blueprint $table) {
             if (! Schema::hasColumn('product_orders', 'product_snapshot')) {
                 $table->json('product_snapshot')->nullable()->after('product_id');

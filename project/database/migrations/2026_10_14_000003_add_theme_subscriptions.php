@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (!Schema::hasTable('products')) {
+            return;
+        }
+
         Schema::table('products', function (Blueprint $table) {
             if (! Schema::hasColumn('products', 'subscription_enabled')) {
                 $table->boolean('subscription_enabled')->default(false)->after('require_install_domain');

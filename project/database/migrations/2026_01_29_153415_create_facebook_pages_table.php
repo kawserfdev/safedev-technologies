@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (Schema::hasTable('facebook_pages')) {
+            return;
+        }
+
         Schema::create('facebook_pages', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('user_id');

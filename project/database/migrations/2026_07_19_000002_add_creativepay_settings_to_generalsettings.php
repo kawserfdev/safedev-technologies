@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (!Schema::hasTable('generalsettings')) {
+            return;
+        }
+
         Schema::table('generalsettings', function (Blueprint $table) {
             if (!Schema::hasColumn('generalsettings', 'payment_bkash_number')) {
                 $table->string('payment_bkash_number', 20)->nullable();

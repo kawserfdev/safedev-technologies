@@ -64,12 +64,18 @@ return new class extends Migration
             'pay_merchants',
         ];
 
-        // Disable FK checks while dropping (MariaDB / MySQL).
-        DB::statement('SET FOREIGN_KEY_CHECKS=0');
-        foreach ($tables as $table) {
-            Schema::dropIfExists($table);
+        if (DB::connection()->getDriverName() === 'pgsql') {
+            foreach ($tables as $table) {
+                DB::statement('DROP TABLE IF EXISTS "' . $table . '" CASCADE');
+            }
+        } else {
+            // Disable FK checks while dropping (MariaDB / MySQL).
+            DB::statement('SET FOREIGN_KEY_CHECKS=0');
+            foreach ($tables as $table) {
+                Schema::dropIfExists($table);
+            }
+            DB::statement('SET FOREIGN_KEY_CHECKS=1');
         }
-        DB::statement('SET FOREIGN_KEY_CHECKS=1');
 
         // generalsettings columns for removed features
         if (Schema::hasTable('generalsettings')) {

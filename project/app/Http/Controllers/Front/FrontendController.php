@@ -280,7 +280,9 @@ public function domainPaymentSuccess(Request $request)
     {
         // MySQL 5.7+ JSON ফাংশন ব্যবহার করা (support_note এ _payment_invoice_id সেভ করা হয়)
         try {
-            $order = Order::whereRaw('JSON_UNQUOTE(JSON_EXTRACT(support_note, "$._payment_invoice_id")) = ?', [$invoiceId])->first();
+            $order = \Illuminate\Support\Facades\DB::connection()->getDriverName() === 'pgsql'
+                ? Order::where('support_note', 'LIKE', '%"_payment_invoice_id":"' . addslashes($invoiceId) . '"%')->first()
+                : Order::whereRaw('JSON_UNQUOTE(JSON_EXTRACT(support_note, "$._payment_invoice_id")) = ?', [$invoiceId])->first();
             if ($order) return $order;
         } catch (\Exception $e) {
             // পুরনো MySQL এ JSON সাপোর্ট না থাকলে LIKE ফ্যালব্যাক

@@ -74,7 +74,7 @@ return new class extends Migration
             }
         }
 
-        if (Schema::hasTable('why_choose_us')) {
+        if (Schema::hasTable('why_choose_us') && Schema::hasColumn('why_choose_us', 'title')) {
             $pillars = [
                 [
                     'title' => 'Clear scope & honest timelines',
