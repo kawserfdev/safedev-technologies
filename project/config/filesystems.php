@@ -30,6 +30,20 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Media Storage Mode
+    |--------------------------------------------------------------------------
+    |
+    | "local" keeps uploaded images on the local filesystem (previous
+    | behaviour). "supabase" stores them in the public Supabase Storage
+    | bucket below, while /media/{path} URLs stay unchanged. Flip back to
+    | "local" and redeploy to roll back; DB paths do not change either way.
+    |
+    */
+
+    'media_storage' => env('MEDIA_STORAGE', 'local'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
     |
@@ -63,6 +77,22 @@ return [
             'bucket' => env('AWS_BUCKET'),
             'url' => env('AWS_URL'),
             'endpoint' => env('AWS_ENDPOINT'),
+        ],
+
+        // Supabase Storage (S3-compatible) public bucket "media".
+        // Objects live under the images/ prefix, mirroring the local
+        // assets/images/... relative paths stored in the database.
+        'supabase' => [
+            'driver' => 's3',
+            'key' => env('SUPABASE_STORAGE_ACCESS_KEY'),
+            'secret' => env('SUPABASE_STORAGE_SECRET_KEY'),
+            'region' => env('SUPABASE_STORAGE_REGION', 'ap-southeast-1'),
+            'bucket' => env('SUPABASE_STORAGE_BUCKET', 'media'),
+            'url' => env('SUPABASE_STORAGE_PUBLIC_URL'),
+            'endpoint' => env('SUPABASE_STORAGE_ENDPOINT'),
+            'use_path_style_endpoint' => true,
+            'visibility' => 'public',
+            'throw' => true,
         ],
 
     ],

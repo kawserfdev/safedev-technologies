@@ -2,6 +2,9 @@
 
 namespace App\Services;
 
+use Illuminate\Support\Facades\Storage;
+use League\Flysystem\FileAttributes;
+
 class AdminMediaLibraryService
 {
     private const IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg', 'bmp', 'ico'];
@@ -73,6 +76,15 @@ class AdminMediaLibraryService
             }
         }
 
+        // Supabase mode: merge the bucket listing with the local scan, so
+        // bucket-only uploads show up and not-yet-migrated local files
+        // remain visible as a fallback.
+        if ($this->uploader->usesSupabaseStorage()) {
+            foreach ($this->bucketItems($folder, $search) as $relative => $item) {
+                $items[$relative] ??= $item;
+            }
+        }
+
         $list = array_values($items);
         usort($list, fn ($a, $b) => $b['modified'] <=> $a['modified']);
 
@@ -118,6 +130,8 @@ class AdminMediaLibraryService
             }
         }
 
+        // deletePublic removes every local copy and, in supabase mode,
+        // the bucket object as well (bucket-only files included).
         $this->uploader->deletePublic($directory, $filename);
 
         // Final sweep: if listing roots still see this file, force-remove.
@@ -140,6 +154,68 @@ class AdminMediaLibraryService
         $filename = $this->uploader->storePublic($file, $directory);
 
         return $directory . '/' . $filename;
+    }
+
+    /**
+     * Bucket listing keyed by DB relative path (assets/images/...).
+     * Returns an empty array when the bucket cannot be reached, leaving
+     * the local scan as the fallback.
+     *
+     * @return array<string, array{path: string, folder: string, name: string, url: string, size: int, modified: int}>
+     */
+    private function bucketItems(?string $folder, ?string $search): array
+    {
+        try {
+            $contents = Storage::disk('supabase')->listContents('images', true);
+        } catch (\Throwable) {
+            return [];
+        }
+
+        $items = [];
+
+        foreach ($contents as $entry) {
+            if (! $entry instanceof FileAttributes) {
+                continue;
+            }
+
+            $key = trim(str_replace('\\', '/', $entry->path()), '/');
+            $ext = strtolower(pathinfo($key, PATHINFO_EXTENSION));
+
+            if (! str_starts_with($key, 'images/') || ! in_array($ext, self::IMAGE_EXTENSIONS, true)) {
+                continue;
+            }
+
+            $relative = 'assets/' . $key;
+
+            if (strtolower(basename($relative)) === 'noimage.png') {
+                continue;
+            }
+
+            $itemFolder = trim(str_replace('assets/images/', '', dirname($relative)), '/');
+            if ($itemFolder === '.' || $itemFolder === '') {
+                $itemFolder = 'root';
+            }
+
+            if ($folder !== null && $folder !== '' && $itemFolder !== $folder) {
+                continue;
+            }
+
+            $name = basename($relative);
+            if ($search !== null && $search !== '' && ! str_contains(mb_strtolower($name), $search) && ! str_contains(mb_strtolower($itemFolder), $search)) {
+                continue;
+            }
+
+            $items[$relative] = [
+                'path' => $relative,
+                'folder' => $itemFolder,
+                'name' => $name,
+                'url' => asset_image($relative),
+                'size' => (int) ($entry->fileSize() ?? 0),
+                'modified' => (int) ($entry->lastModified() ?? 0),
+            ];
+        }
+
+        return $items;
     }
 
     /**
