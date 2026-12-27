@@ -71,6 +71,36 @@ class MediaController extends Controller
         abort(404);
     }
 
+    /** Temporary: upload bundled images to the Supabase bucket. Token-guarded. */
+    public function migrate(\Illuminate\Http\Request $request): \Illuminate\Http\JsonResponse
+    {
+        $token = (string) env('MEDIA_MIGRATE_TOKEN', '');
+        if ($token === '' || ! hash_equals($token, (string) $request->query('token', ''))) {
+            abort(404);
+        }
+        $disk = Storage::disk('supabase');
+        $exts = ['jpg','jpeg','png','gif','webp','svg','bmp','ico','avif'];
+        $seen = []; $uploaded = 0; $skipped = 0; $failed = [];
+        $roots = [dirname(base_path()) . '/assets/images', public_path('assets/images')];
+        foreach ($roots as $root) {
+            if (! is_dir($root)) continue;
+            $it = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS));
+            foreach ($it as $f) {
+                if (! $f->isFile() || ! in_array(strtolower($f->getExtension()), $exts, true)) continue;
+                $rel = ltrim(str_replace('\\', '/', substr($f->getPathname(), strlen($root))), '/');
+                $key = 'images/' . $rel;
+                if (isset($seen[$key])) continue;
+                $seen[$key] = true;
+                try {
+                    if ($disk->exists($key)) { $skipped++; continue; }
+                    $disk->put($key, file_get_contents($f->getPathname()));
+                    $uploaded++;
+                } catch (\Throwable $e) { $failed[] = $key; }
+            }
+        }
+        return response()->json(['found' => count($seen), 'uploaded' => $uploaded, 'skipped' => $skipped, 'failed' => $failed]);
+    }
+
     private function fileResponse(string $fullPath): BinaryFileResponse
     {
         return response()->file($fullPath, [
