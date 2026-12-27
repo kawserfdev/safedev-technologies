@@ -29,9 +29,6 @@ use App\Http\Controllers\Admin\AdminTicketController; // এটি আপনা�
 use App\Http\Controllers\User\UserResetController;
 use App\Http\Controllers\User\ClientController;
 
-// Temporary one-time media migration endpoint (token-guarded, removed after use).
-Route::get('/media-migrate', [MediaController::class, 'migrate']);
-
 // Uploaded images — always served via Laravel (works on cPanel without public_html/assets write access).
 Route::get('/media/{path}', [MediaController::class, 'show'])->where('path', '.*');
 
