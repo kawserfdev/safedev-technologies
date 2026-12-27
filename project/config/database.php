@@ -71,7 +71,9 @@ return [
 
         'pgsql' => [
             'driver' => 'pgsql',
-            'url' => env('DATABASE_URL'),
+            // DB_* variables are authoritative for Supabase (pooler host/user);
+            // a stale DATABASE_URL must not override them.
+            'url' => env('PGSQL_DATABASE_URL'),
             'host' => env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '5432'),
             'database' => env('DB_DATABASE', 'forge'),
