@@ -61,7 +61,11 @@ class InqordHomeContent
         return $ok;
     }
 
-    /** Stores an uploaded image under assets/inqord/uploads and returns its path relative to assets/inqord. */
+    /**
+     * Stores an uploaded image via AdminImageUploadService (local folder or
+     * Supabase bucket, per MEDIA_STORAGE) and returns its /media/ path.
+     * Older saved values (uploads/..., images/...) still render via img().
+     */
     public function storeUpload(UploadedFile $file): ?string
     {
         $ext = strtolower($file->getClientOriginalExtension());
@@ -76,44 +80,35 @@ class InqordHomeContent
         } elseif (!@getimagesize($file->getRealPath())) {
             return null;
         }
-        $dir = $this->assetDir() . '/uploads';
-        if (!is_dir($dir)) {
-            mkdir($dir, 0775, true);
-        }
         $name = date('Ymd_His') . '_' . Str::lower(Str::random(8)) . '.' . $ext;
-        $file->move($dir, $name);
-        return 'uploads/' . $name;
+        try {
+            app(AdminImageUploadService::class)->storePublicContents(
+                (string) file_get_contents($file->getRealPath()),
+                'assets/images/inqord/uploads',
+                $name
+            );
+        } catch (\Throwable) {
+            return null;
+        }
+        return '/media/images/inqord/uploads/' . $name;
     }
 
     public function storeFromLibraryPath(string $relativePath): ?string
     {
-        try {
-            $absolute = app(\App\Services\AdminImageUploadService::class)
-                ->resolveExistingAbsolutePath($relativePath);
-        } catch (\Throwable) {
-            return null;
-        }
-
-        if ($absolute === null || ! is_file($absolute)) {
-            return null;
-        }
-
-        $ext = strtolower(pathinfo($absolute, PATHINFO_EXTENSION) ?: 'webp');
+        $ext = strtolower(pathinfo($relativePath, PATHINFO_EXTENSION) ?: 'webp');
         if (! in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg'], true)) {
             return null;
         }
 
-        $dir = $this->assetDir() . '/uploads';
-        if (! is_dir($dir)) {
-            mkdir($dir, 0775, true);
-        }
-
-        $name = date('Ymd_His') . '_' . Str::lower(Str::random(8)) . '.' . $ext;
-        if (! @copy($absolute, $dir . '/' . $name)) {
+        try {
+            // Works for local and bucket-only library files alike.
+            $name = app(AdminImageUploadService::class)
+                ->copyPublicFromRelative($relativePath, 'assets/images/inqord/uploads');
+        } catch (\Throwable) {
             return null;
         }
 
-        return 'uploads/' . $name;
+        return '/media/images/inqord/uploads/' . $name;
     }
 
     /* ---------------- render helpers ---------------- */
@@ -124,7 +119,14 @@ class InqordHomeContent
         if ($path === '') {
             return '';
         }
-        return preg_match('#^(https?:)?//#i', $path) ? $path : url('assets/inqord/' . ltrim($path, '/'));
+        if (preg_match('#^(https?:)?//#i', $path)) {
+            return $path;
+        }
+        // New uploads are stored as /media/images/inqord/uploads/... paths.
+        if (str_starts_with($path, '/') || str_starts_with($path, 'media/')) {
+            return url(ltrim($path, '/'));
+        }
+        return url('assets/inqord/' . ltrim($path, '/'));
     }
 
     public function link($url): string

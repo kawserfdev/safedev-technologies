@@ -128,7 +128,19 @@ class PayMethodService
                         continue;
                     }
                     $name2 = 'qr-' . ($merchantId ?: 'admin') . '-' . Str::random(10) . '.' . strtolower($file->getClientOriginalExtension());
-                    $file->move(site_image_storage_dir('assets/images/payqr'), $name2);
+                    try {
+                        // Raw bytes via the shared service: local folder or
+                        // Supabase bucket depending on MEDIA_STORAGE. QR
+                        // images are never recompressed.
+                        app(AdminImageUploadService::class)->storePublicContents(
+                            (string) file_get_contents($file->getRealPath()),
+                            'assets/images/payqr',
+                            $name2
+                        );
+                    } catch (\Throwable $e) {
+                        $errors[$input] = 'QR ছবি সেভ করা যায়নি: ' . $e->getMessage();
+                        continue;
+                    }
                     $config[$name] = $name2;
                 }
             } else {

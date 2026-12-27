@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Intervention\Image\Facades\Image;
 
@@ -18,31 +19,107 @@ class AdminImageUploadService
         $payload = $this->buildPayload($file, $options);
         $relativeFile = $relativeDirectory . '/' . $payload['filename'];
 
-        $writtenPaths = [];
-        $errors = [];
+        if ($this->usesSupabaseStorage()) {
+            $this->putToSupabase($relativeFile, $payload['contents']);
 
-        foreach ($this->uploadTargetDirectories($relativeDirectory) as $directory) {
-            try {
-                $fullPath = $this->writePayload($payload, $directory);
-                if ($fullPath !== null) {
-                    $writtenPaths[] = $fullPath;
-                }
-            } catch (\Throwable $e) {
-                $errors[] = $directory . ': ' . $e->getMessage();
-            }
+            return $payload['filename'];
         }
 
-        if ($writtenPaths === []) {
-            throw new \RuntimeException(
-                'Image upload failed on server. cPanel → public_html/project/storage (775) permission দিন. '
-                . implode(' | ', $errors)
-            );
-        }
-
-        $primaryPath = $writtenPaths[0];
-        $this->mirrorAssetFile($primaryPath, $relativeFile);
+        $this->writePayloadLocally(
+            $payload,
+            $relativeDirectory,
+            $relativeFile,
+            'Image upload failed on server. cPanel → public_html/project/storage (775) permission দিন. '
+        );
 
         return $payload['filename'];
+    }
+
+    /**
+     * Store raw image bytes under an assets/images/... directory without
+     * recompression (e.g. payment QR codes, homepage uploads). Honours the
+     * MEDIA_STORAGE flag exactly like storePublic().
+     */
+    public function storePublicContents(string $contents, string $relativeDirectory, string $filename): string
+    {
+        $relativeDirectory = trim(str_replace('\\', '/', $relativeDirectory), '/');
+        $filename = basename(str_replace('\\', '/', $filename));
+
+        if ($contents === '' || $filename === '') {
+            throw new \RuntimeException('Image upload failed: empty file.');
+        }
+
+        $relativeFile = $relativeDirectory . '/' . $filename;
+
+        if ($this->usesSupabaseStorage()) {
+            $this->putToSupabase($relativeFile, $contents);
+
+            return $filename;
+        }
+
+        $this->writePayloadLocally(
+            ['filename' => $filename, 'contents' => $contents],
+            $relativeDirectory,
+            $relativeFile,
+            'Image upload failed on server. '
+        );
+
+        return $filename;
+    }
+
+    /** True when MEDIA_STORAGE=supabase; anything else keeps local storage. */
+    public function usesSupabaseStorage(): bool
+    {
+        return strtolower(trim((string) config('filesystems.media_storage', 'local'))) === 'supabase';
+    }
+
+    /**
+     * Bucket object key for a DB relative path:
+     * assets/images/products/x.jpg -> images/products/x.jpg
+     */
+    public function bucketKeyForRelative(string $relativeFile): string
+    {
+        $relativeFile = $this->normalizeAssetsImagesRelative($relativeFile);
+
+        return substr($relativeFile, strlen('assets/'));
+    }
+
+    /** Public bucket URL for a DB relative path, or null when not configured. */
+    public function supabasePublicUrl(string $relativeFile): ?string
+    {
+        $base = trim((string) config('filesystems.disks.supabase.url'));
+
+        if ($base === '') {
+            return null;
+        }
+
+        $key = implode('/', array_map('rawurlencode', explode('/', $this->bucketKeyForRelative($relativeFile))));
+
+        return rtrim($base, '/') . '/' . $key;
+    }
+
+    /**
+     * Redirect target for MediaController in supabase mode: the public
+     * bucket URL, but only when the object actually exists there, so
+     * not-yet-migrated images still fall back to the local copy.
+     */
+    public function supabaseRedirectUrl(string $relativeFile): ?string
+    {
+        if (! $this->usesSupabaseStorage() || ! $this->hasSupabaseConfig()) {
+            return null;
+        }
+
+        $url = $this->supabasePublicUrl($relativeFile);
+
+        if ($url === null) {
+            return null;
+        }
+
+        try {
+            return Storage::disk('supabase')->exists($this->bucketKeyForRelative($relativeFile)) ? $url : null;
+        } catch (\Throwable) {
+            return null;
+        }
     }
 
     /**
@@ -115,6 +192,10 @@ class AdminImageUploadService
         if ($deleted === 0 && $errors !== []) {
             throw new \RuntimeException('Image delete failed: ' . implode(' | ', $errors));
         }
+
+        if ($this->usesSupabaseStorage()) {
+            $this->deleteFromSupabase($relativeFile);
+        }
     }
 
     /**
@@ -147,13 +228,16 @@ class AdminImageUploadService
     {
         $sourceRelative = $this->normalizeAssetsImagesRelative($sourceRelative);
         $sourcePath = $this->resolveExistingAbsolutePath($sourceRelative);
+        $contents = $sourcePath !== null
+            ? (string) file_get_contents($sourcePath)
+            : $this->getFromSupabase($sourceRelative);
 
-        if ($sourcePath === null) {
+        if ($contents === null) {
             throw new \RuntimeException('Selected media file was not found.');
         }
 
-        $extension = strtolower(pathinfo($sourcePath, PATHINFO_EXTENSION) ?: 'webp');
-        $base = pathinfo($sourcePath, PATHINFO_FILENAME);
+        $extension = strtolower(pathinfo($sourceRelative, PATHINFO_EXTENSION) ?: 'webp');
+        $base = pathinfo($sourceRelative, PATHINFO_FILENAME);
         $slug = Str::slug(Str::limit($base, 40, ''));
         if ($slug === '') {
             $slug = 'image';
@@ -161,7 +245,6 @@ class AdminImageUploadService
 
         $prefix = (string) ($options['prefix'] ?? time());
         $filename = $prefix . '_' . $slug . '.' . $extension;
-        $contents = (string) file_get_contents($sourcePath);
 
         if ($contents === '') {
             throw new \RuntimeException('Selected media file is empty.');
@@ -169,26 +252,19 @@ class AdminImageUploadService
 
         $targetDirectory = trim(str_replace('\\', '/', $targetDirectory), '/');
         $relativeFile = $targetDirectory . '/' . $filename;
-        $payload = ['filename' => $filename, 'contents' => $contents];
-        $writtenPaths = [];
-        $errors = [];
 
-        foreach ($this->uploadTargetDirectories($targetDirectory) as $directory) {
-            try {
-                $fullPath = $this->writePayload($payload, $directory);
-                if ($fullPath !== null) {
-                    $writtenPaths[] = $fullPath;
-                }
-            } catch (\Throwable $e) {
-                $errors[] = $directory . ': ' . $e->getMessage();
-            }
+        if ($this->usesSupabaseStorage()) {
+            $this->putToSupabase($relativeFile, $contents);
+
+            return $filename;
         }
 
-        if ($writtenPaths === []) {
-            throw new \RuntimeException('Could not copy media file. ' . implode(' | ', $errors));
-        }
-
-        $this->mirrorAssetFile($writtenPaths[0], $relativeFile);
+        $this->writePayloadLocally(
+            ['filename' => $filename, 'contents' => $contents],
+            $targetDirectory,
+            $relativeFile,
+            'Could not copy media file. '
+        );
 
         return $filename;
     }
@@ -241,6 +317,108 @@ class AdminImageUploadService
     public function resolvePublicAssetDirectory(string $relativeDirectory): string
     {
         return $this->storageDirectory($relativeDirectory);
+    }
+
+    /**
+     * @param array{filename: string, contents: string} $payload
+     */
+    private function writePayloadLocally(array $payload, string $relativeDirectory, string $relativeFile, string $errorPrefix): void
+    {
+        $writtenPaths = [];
+        $errors = [];
+
+        foreach ($this->uploadTargetDirectories($relativeDirectory) as $directory) {
+            try {
+                $fullPath = $this->writePayload($payload, $directory);
+                if ($fullPath !== null) {
+                    $writtenPaths[] = $fullPath;
+                }
+            } catch (\Throwable $e) {
+                $errors[] = $directory . ': ' . $e->getMessage();
+            }
+        }
+
+        if ($writtenPaths === []) {
+            throw new \RuntimeException($errorPrefix . implode(' | ', $errors));
+        }
+
+        $this->mirrorAssetFile($writtenPaths[0], $relativeFile);
+    }
+
+    private function hasSupabaseConfig(): bool
+    {
+        foreach (['key', 'secret', 'endpoint', 'bucket'] as $field) {
+            if (trim((string) config('filesystems.disks.supabase.' . $field)) === '') {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private function putToSupabase(string $relativeFile, string $contents): void
+    {
+        $key = $this->bucketKeyForRelative($relativeFile);
+
+        try {
+            $ok = Storage::disk('supabase')->put($key, $contents, [
+                'visibility' => 'public',
+                'ContentType' => $this->mimeTypeForFilename($key),
+            ]);
+        } catch (\Throwable $e) {
+            throw new \RuntimeException('Supabase Storage upload failed: ' . $e->getMessage(), 0, $e);
+        }
+
+        if ($ok === false) {
+            throw new \RuntimeException('Supabase Storage upload failed for ' . $key . '. Check SUPABASE_STORAGE_* env values.');
+        }
+    }
+
+    private function getFromSupabase(string $relativeFile): ?string
+    {
+        if (! $this->hasSupabaseConfig()) {
+            return null;
+        }
+
+        try {
+            $contents = Storage::disk('supabase')->get($this->bucketKeyForRelative($relativeFile));
+        } catch (\Throwable) {
+            return null;
+        }
+
+        return is_string($contents) && $contents !== '' ? $contents : null;
+    }
+
+    private function deleteFromSupabase(string $relativeFile): void
+    {
+        $key = $this->bucketKeyForRelative($relativeFile);
+
+        try {
+            $disk = Storage::disk('supabase');
+            $ok = $disk->delete($key);
+            $stillThere = $ok === false || $disk->exists($key);
+        } catch (\Throwable $e) {
+            throw new \RuntimeException('Supabase Storage delete failed: ' . $e->getMessage(), 0, $e);
+        }
+
+        if ($stillThere) {
+            throw new \RuntimeException('Image could not be deleted from Supabase Storage: ' . $key);
+        }
+    }
+
+    private function mimeTypeForFilename(string $filename): string
+    {
+        return match (strtolower(pathinfo($filename, PATHINFO_EXTENSION))) {
+            'jpg', 'jpeg' => 'image/jpeg',
+            'png' => 'image/png',
+            'gif' => 'image/gif',
+            'webp' => 'image/webp',
+            'svg' => 'image/svg+xml',
+            'bmp' => 'image/bmp',
+            'ico' => 'image/x-icon',
+            'avif' => 'image/avif',
+            default => 'application/octet-stream',
+        };
     }
 
     /**
