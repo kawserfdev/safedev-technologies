@@ -95,7 +95,7 @@ class MediaController extends Controller
                     if ($disk->exists($key)) { $skipped++; continue; }
                     $disk->put($key, file_get_contents($f->getPathname()));
                     $uploaded++;
-                } catch (\Throwable $e) { $failed[] = $key; }
+                } catch (\Throwable $e) { $failed[] = $key . ': ' . $e->getMessage(); }
             }
         }
         return response()->json(['found' => count($seen), 'uploaded' => $uploaded, 'skipped' => $skipped, 'failed' => $failed]);
