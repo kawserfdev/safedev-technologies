@@ -43,11 +43,37 @@ $app->singleton(
     App\Exceptions\Handler::class
 );
 
- // markury .env থাকলে সেটা, না থাকলে project/.env (cPanel deploy)
- $markuryEnv = realpath(__DIR__.'/../vendor/markury/src/');
- if ($markuryEnv !== false && is_file($markuryEnv.'/.env')) {
-     $app->useEnvironmentPath($markuryEnv);
- }
+$isVercel = isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL']) || getenv('VERCEL') !== false;
+
+if ($isVercel) {
+    $tmpStorage = '/tmp/storage';
+    foreach ([
+        $tmpStorage . '/app/public',
+        $tmpStorage . '/framework/cache/data',
+        $tmpStorage . '/framework/sessions',
+        $tmpStorage . '/framework/views',
+        $tmpStorage . '/logs',
+    ] as $dir) {
+        if (! is_dir($dir)) {
+            @mkdir($dir, 0775, true);
+        }
+    }
+
+    $bundledHome = __DIR__ . '/../storage/app/inqord-home.json';
+    $tmpHome = $tmpStorage . '/app/inqord-home.json';
+    if (is_file($bundledHome) && ! is_file($tmpHome)) {
+        @copy($bundledHome, $tmpHome);
+    }
+
+    $app->useStoragePath($tmpStorage);
+    $app->useEnvironmentPath($tmpStorage);
+} else {
+    // markury .env থাকলে সেটা, না থাকলে project/.env (cPanel deploy)
+    $markuryEnv = realpath(__DIR__.'/../vendor/markury/src/');
+    if ($markuryEnv !== false && is_file($markuryEnv.'/.env')) {
+        $app->useEnvironmentPath($markuryEnv);
+    }
+}
 
 /*
 |--------------------------------------------------------------------------

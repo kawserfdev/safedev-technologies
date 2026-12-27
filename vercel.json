@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "functions": {
+    "api/index.php": {
+      "runtime": "vercel-php@0.7.4",
+      "maxDuration": 30,
+      "excludeFiles": "{assets/inqord/**,assets/admin/**,assets/front/**,assets/login/**,assets/frontend/**,it-firm/**,home/**,uploads/**,project/assets/**,project/public/**,project/storage/logs/**,project/storage/app/webview-apks/**,project/storage/app/webview-build-bundles/**,project/tests/**}"
+    }
+  },
+  "routes": [
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/api/index.php"
+    }
+  ],
+  "env": {
+    "APP_NAME": "SafeDev Technologies",
+    "APP_ENV": "production",
+    "APP_DEBUG": "false",
+    "APP_URL": "https://safedevtech.vercel.app",
+    "APP_CONFIG_CACHE": "/tmp/bootstrap-config.php",
+    "APP_ROUTES_CACHE": "/tmp/bootstrap-routes.php",
+    "APP_SERVICES_CACHE": "/tmp/bootstrap-services.php",
+    "APP_PACKAGES_CACHE": "/tmp/bootstrap-packages.php",
+    "VIEW_COMPILED_PATH": "/tmp/storage/framework/views",
+    "LOG_CHANNEL": "stderr",
+    "CACHE_DRIVER": "array",
+    "SESSION_DRIVER": "cookie",
+    "QUEUE_CONNECTION": "sync",
+    "DB_CONNECTION": "mysql",
+    "DB_PORT": "4000",
+    "DB_DATABASE": "test",
+    "MYSQL_ATTR_SSL_CA": "bundled"
+  }
+}

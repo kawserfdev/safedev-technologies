@@ -59,7 +59,13 @@ return [
             'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+                PDO::MYSQL_ATTR_SSL_CA => (function () {
+                    $ca = env('MYSQL_ATTR_SSL_CA');
+                    if ($ca === 'bundled' || ($ca === null && str_ends_with((string) env('DB_HOST'), '.tidbcloud.com'))) {
+                        return base_path('config/certs/cacert.pem');
+                    }
+                    return $ca;
+                })(),
             ]) : [],
         ],
 

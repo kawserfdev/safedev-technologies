@@ -25,6 +25,11 @@ class MediaController extends Controller
             return $this->fileResponse($storageFull);
         }
 
+        $bundledStorage = base_path('storage/app/public/' . str_replace('/', DIRECTORY_SEPARATOR, $storageRelative));
+        if (is_file($bundledStorage) && is_readable($bundledStorage)) {
+            return $this->fileResponse($bundledStorage);
+        }
+
         $publicDisk = Storage::disk('public')->path($storageRelative);
         if (is_file($publicDisk) && is_readable($publicDisk)) {
             return $this->fileResponse($publicDisk);
