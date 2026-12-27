@@ -4,7 +4,7 @@
     "api/index.php": {
       "runtime": "vercel-php@0.7.4",
       "maxDuration": 30,
-      "excludeFiles": "{assets/inqord/**,assets/admin/**,assets/front/**,assets/login/**,assets/frontend/**,it-firm/**,home/**,uploads/**,project/assets/**,project/public/**,project/storage/logs/**,project/storage/app/webview-apks/**,project/storage/app/webview-build-bundles/**,project/tests/**}"
+      "excludeFiles": "{vendor/**,it-firm/**,home/**,uploads/**,assets/{inqord,admin,front,login,frontend}/**,project/{assets,public,tests}/**,project/storage/logs/**}"
     }
   },
   "routes": [

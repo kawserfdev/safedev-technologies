@@ -49,7 +49,7 @@
     "autoload": {
         "psr-4": {
             "App\\": "app/",
-            "Markury\\": "vendor/markury/src/Adapter"
+            "Markury\\": "app/MarkuryAdapter"
         },
         "classmap": [
             "database/seeds",

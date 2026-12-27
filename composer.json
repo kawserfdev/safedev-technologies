@@ -1,0 +1,9 @@
+{
+  "name": "safedev-technologies/vercel-root",
+  "description": "Vercel PHP build bridge for SafeDev Technologies Laravel app",
+  "scripts": {
+    "vercel": [
+      "@php -r \"passthru('composer --working-dir=project install --no-dev --optimize-autoloader --no-interaction --no-progress', \\$c); exit(\\$c);\""
+    ]
+  }
+}
