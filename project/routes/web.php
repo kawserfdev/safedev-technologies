@@ -88,7 +88,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth:admin', 'admin.otp']],
     Route::get('/cron-jobs', [\App\Http\Controllers\Admin\CronJobController::class, 'index'])->name('admin.cron.index');
     Route::post('/cron-jobs/run', [\App\Http\Controllers\Admin\CronJobController::class, 'run'])->name('admin.cron.run');
 
-    // Theme subscription default nameservers (generalsettings)
+    // Product subscription default nameservers (generalsettings)
     Route::get('/nameservers', [\App\Http\Controllers\Admin\NameserverController::class, 'edit'])->name('admin.nameservers.edit');
     Route::post('/nameservers', [\App\Http\Controllers\Admin\NameserverController::class, 'update'])->name('admin.nameservers.update');
 });
@@ -303,13 +303,18 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth:admi
     
     // ১. প্রথমে ডাটাসমূহ আনার জন্য এই AJAX রাউটটি বসান
     Route::get('products/datatables', [\App\Http\Controllers\Admin\ProductController::class, 'datatables'])->name('products.datatables');
-    // প্রোডাক্ট বা থিম ম্যানেজমেন্টের জন্য রিসোর্স রাউট (index, create, store, edit, update, destroy সব আছে)
+    // প্রোডাক্ট ম্যানেজমেন্টের জন্য রিসোর্স রাউট (index, create, store, edit, update, destroy সব আছে)
     Route::resource('products', 'App\Http\Controllers\Admin\ProductController');
+
+    // প্রোডাক্ট অর্ডার ম্যানেজমেন্ট
+    Route::get('product-orders', [\App\Http\Controllers\Admin\ProductOrderController::class, 'index'])->name('product-orders.index');
+    Route::post('product-orders/{order}/grant-drive', [\App\Http\Controllers\Admin\ProductOrderController::class, 'grantDriveAccess'])->name('product-orders.grant-drive');
+    Route::post('product-orders/{order}/reset-downloads', [\App\Http\Controllers\Admin\ProductOrderController::class, 'resetDownloads'])->name('product-orders.reset-downloads');
     
 });
 
 // ফ্রন্টএন্ড ডিটেইলস পেজ রাউট (স্লাগ সহ)
-Route::get('/theme/{slug}', [App\Http\Controllers\Front\FrontendController::class, 'productDetails'])->name('frontend.product.details');
+Route::get('/product/{slug}', [App\Http\Controllers\Front\FrontendController::class, 'productDetails'])->name('frontend.product.details');
 
 // Team Route (সংশোধিত)
 Route::get('/team', [\App\Http\Controllers\Front\FrontendController::class, 'team'])->name('frontend.team');
@@ -611,8 +616,8 @@ Route::prefix('user')->middleware('auth')->group(function() {
     Route::get('/logout', [\App\Http\Controllers\User\ClientController::class, 'logout'])->name('user.logout');
 });
 
-Route::get('/theme/{product:slug}/buy', [\App\Http\Controllers\DigitalProductPurchaseController::class, 'checkoutForm'])->name('digital-product.checkout');
-Route::post('/theme/{product:slug}/buy', [\App\Http\Controllers\DigitalProductPurchaseController::class, 'checkout'])->name('digital-product.checkout.submit');
+Route::get('/product/{product:slug}/buy', [\App\Http\Controllers\DigitalProductPurchaseController::class, 'checkoutForm'])->name('digital-product.checkout');
+Route::post('/product/{product:slug}/buy', [\App\Http\Controllers\DigitalProductPurchaseController::class, 'checkout'])->name('digital-product.checkout.submit');
 Route::match(['get', 'post'], '/digital-product/payment/success', [\App\Http\Controllers\DigitalProductPurchaseController::class, 'paymentSuccess'])->name('digital-product.payment.success');
 Route::get('/digital-product/payment/cancel/{product:slug}', [\App\Http\Controllers\DigitalProductPurchaseController::class, 'paymentCancel'])->name('digital-product.payment.cancel');
 Route::post('/digital-product/payment/webhook', [\App\Http\Controllers\DigitalProductPurchaseController::class, 'paymentWebhook'])->name('digital-product.payment.webhook');
@@ -628,10 +633,8 @@ Route::get('/course/payment/cancel/{course:slug}', [\App\Http\Controllers\Front\
 Route::post('/course/payment/webhook', [\App\Http\Controllers\Front\CourseController::class, 'paymentWebhook'])->name('course.payment.webhook');
 
 Route::get('/','Front\FrontendController@index')->name('frontend.index');
-// ২. আপনার থিম সিস্টেমের রাউট (এখানে বসান)
-Route::get('/themes', function () {
-    return view('frontend.themes');
-})->name('frontend.themes');
+// ২. প্রোডাক্ট স্টোর রাউট
+Route::get('/products', [App\Http\Controllers\Front\FrontendController::class, 'products'])->name('frontend.products');
 
 Route::post('the/genius/ocean/2441139', 'Front\FrontendController@subscription');
 Route::get('finalize', 'Front\FrontendController@finalize');

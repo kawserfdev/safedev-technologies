@@ -183,7 +183,7 @@
     </div>
 </div>
 
-{{-- Site payment settings (theme / digital product checkout) --}}
+{{-- Site payment settings (digital product checkout) --}}
 <div class="row justify-content-center mt-4">
     <div class="col-lg-9">
         <h4 class="heading mb-3"><i class="fas fa-wallet text-primary"></i> পেমেন্ট সেটিংস</h4>

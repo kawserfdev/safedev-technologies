@@ -32,6 +32,12 @@ class ProductController extends Controller
             ->editColumn('price', function (Product $data) {
                 return '৳ ' . number_format($data->price, 2);
             })
+            ->addColumn('status_badge', function (Product $data) {
+                if ((int) $data->status === 1) {
+                    return '<span class="badge badge-success" style="background:#ecfdf3;color:#15803d;border:1px solid #bbf7d0;padding:5px 10px;border-radius:999px;font-weight:700;">Published</span>';
+                }
+                return '<span class="badge badge-secondary" style="background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;padding:5px 10px;border-radius:999px;font-weight:700;">Hidden</span>';
+            })
             ->addColumn('views', function (Product $data) use ($viewStats) {
                 $total = (int) ($viewStats[$data->id]['total'] ?? 0);
 
@@ -52,7 +58,7 @@ class ProductController extends Controller
                             <button type="button" data-href="' . route('admin.products.destroy', $data->id) . '" class="btn btn-danger shadow-sm ml-1" data-toggle="modal" data-target="#confirm-delete"><i class="fas fa-trash"></i> ডিলিট</button>
                         </div>';
             })
-            ->rawColumns(['photo', 'views', 'traffic_sources', 'action'])
+            ->rawColumns(['photo', 'status_badge', 'views', 'traffic_sources', 'action'])
             ->make(true);
     }
 
@@ -114,7 +120,7 @@ class ProductController extends Controller
         }
 
         $input['slug'] = $this->resolveUniqueProductSlug($request, null, null, true);
-        $input['status'] = $request->boolean('status', true);
+        $input['status'] = $request->boolean('status');
         $input['is_digital'] = $request->boolean('is_digital');
         $input['require_install_domain'] = $request->boolean('require_install_domain', true);
         $input['download_limit'] = max(1, (int) $request->input('download_limit', 3));
@@ -129,7 +135,7 @@ class ProductController extends Controller
 
         Product::create($input);
 
-        return redirect()->route('admin.products.index')->with('success', 'থিম সফলভাবে যুক্ত হয়েছে।');
+        return redirect()->route('admin.products.index')->with('success', 'প্রোডাক্ট সফলভাবে যুক্ত হয়েছে।');
     }
 
     private function subscriptionInput(Request $request): array
@@ -207,7 +213,7 @@ class ProductController extends Controller
         }
 
         $input['slug'] = $this->resolveUniqueProductSlug($request, (int) $id, $data->slug, false);
-        $input['status'] = $request->boolean('status', true);
+        $input['status'] = $request->boolean('status');
         $input['is_digital'] = $request->boolean('is_digital');
         $input['require_install_domain'] = $request->boolean('require_install_domain');
         $input['download_limit'] = max(1, (int) $request->input('download_limit', $data->download_limit ?: 3));
@@ -222,7 +228,7 @@ class ProductController extends Controller
 
         $data->update($input);
 
-        return redirect()->route('admin.products.index')->with('success', 'থিম সফলভাবে আপডেট হয়েছে।');
+        return redirect()->route('admin.products.index')->with('success', 'প্রোডাক্ট সফলভাবে আপডেট হয়েছে।');
     }
 
     public function destroy($id) {
@@ -240,7 +246,7 @@ class ProductController extends Controller
         }
 
         $data->delete();
-        return redirect()->route('admin.products.index')->with('success', 'থিম ডিলিট হয়েছে। ক্রেতার অর্ডার ও ডাউনলোড লিংক আগের মতোই থাকবে।');
+        return redirect()->route('admin.products.index')->with('success', 'প্রোডাক্ট ডিলিট হয়েছে। ক্রেতার অর্ডার ও ডাউনলোড লিংক আগের মতোই থাকবে।');
     }
 
     /**
@@ -264,7 +270,7 @@ class ProductController extends Controller
         }
 
         if ($base === '') {
-            $base = $existingSlug ?: 'theme-'.Str::lower(Str::random(8));
+            $base = $existingSlug ?: 'product-'.Str::lower(Str::random(8));
         }
 
         // Unchanged on edit — skip uniqueness rewrite.

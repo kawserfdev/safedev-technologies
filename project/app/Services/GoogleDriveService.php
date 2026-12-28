@@ -13,7 +13,29 @@ class GoogleDriveService
 
     public function isConfigured(): bool
     {
-        return is_readable($this->serviceAccountPath());
+        return $this->resolveEnvCredentials() !== null || is_readable($this->serviceAccountPath());
+    }
+
+    private function resolveEnvCredentials(): ?array
+    {
+        $raw = trim((string) config('digital_product.google_drive.service_account_json', ''));
+        if ($raw === '') {
+            return null;
+        }
+
+        $decoded = json_decode($raw, true);
+        if (!is_array($decoded)) {
+            $base64 = base64_decode($raw, true);
+            if ($base64 !== false) {
+                $decoded = json_decode($base64, true);
+            }
+        }
+
+        if (!is_array($decoded) || empty($decoded['client_email']) || empty($decoded['private_key'])) {
+            return null;
+        }
+
+        return $decoded;
     }
 
     public function serviceAccountPath(): string
@@ -497,9 +519,14 @@ class GoogleDriveService
             return $this->credentials;
         }
 
+        $envCreds = $this->resolveEnvCredentials();
+        if ($envCreds !== null) {
+            return $this->credentials = $envCreds;
+        }
+
         $path = $this->serviceAccountPath();
         if (!is_readable($path)) {
-            throw new RuntimeException('Google Drive service account JSON is not configured at: ' . $path);
+            throw new RuntimeException('Google Drive service account JSON is not configured via GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON or at: ' . $path);
         }
 
         $json = json_decode((string) file_get_contents($path), true);

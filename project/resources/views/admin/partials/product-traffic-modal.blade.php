@@ -213,28 +213,28 @@
 }
 </style>
 
-<div class="modal fade traffic-modal" id="themeTrafficModal" tabindex="-1" role="dialog" aria-hidden="true">
+<div class="modal fade traffic-modal" id="productTrafficModal" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
             <div class="traffic-modal__hero">
                 <div class="traffic-modal__hero-top">
                     <div>
-                        <h5 class="traffic-modal__hero-title" id="themeTrafficTitle">
+                        <h5 class="traffic-modal__hero-title" id="productTrafficTitle">
                             <i class="fas fa-chart-pie mr-2"></i>{{ __('Traffic Sources') }}
                         </h5>
-                        <p class="traffic-modal__hero-sub" id="themeTrafficSub">{{ __('See where visitors come from') }}</p>
+                        <p class="traffic-modal__hero-sub" id="productTrafficSub">{{ __('See where visitors come from') }}</p>
                     </div>
                     <button type="button" class="traffic-modal__close" data-dismiss="modal" aria-label="Close">&times;</button>
                 </div>
                 <div class="traffic-modal__summary">
                     <div class="traffic-modal__summary-item">
                         <div class="traffic-modal__summary-label">{{ __('Total Views') }}</div>
-                        <div class="traffic-modal__summary-value" id="themeTrafficTotal">0</div>
+                        <div class="traffic-modal__summary-value" id="productTrafficTotal">0</div>
                     </div>
                 </div>
             </div>
             <div class="modal-body">
-                <div id="themeTrafficContent"></div>
+                <div id="productTrafficContent"></div>
             </div>
         </div>
     </div>

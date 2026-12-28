@@ -77,7 +77,7 @@ class DigitalProductPurchaseController extends Controller
 
         $rawDomain = trim((string) $request->input('install_domain'));
         if ($rawDomain === '' || mb_strlen($rawDomain) > 255) {
-            session()->flash('install_domain_error', 'যে ডোমেইনে থিম ইনস্টল করবেন সেটি লিখুন।');
+            session()->flash('install_domain_error', 'যে ডোমেইনে প্রোডাক্ট ইনস্টল করবেন সেটি লিখুন।');
 
             return false;
         }

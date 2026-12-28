@@ -100,7 +100,7 @@
             <div class="db-card-head">
                 <div>
                     <h3><i class="fa-solid fa-layer-group"></i> Your subscriptions</h3>
-                    <p>Theme / website plans with billing period and renewal date.</p>
+                    <p>Products &amp; website plans with billing period and renewal date.</p>
                 </div>
                 <a href="{{ route('user.services.index') }}" class="db-btn outline sm"><i class="fa-solid fa-arrow-right"></i> View all</a>
             </div>
@@ -291,13 +291,13 @@
                 <div class="db-card-head">
                     <div>
                         <h3><i class="fa-solid fa-layer-group"></i> Quick links</h3>
-                        <p>Themes, downloads, and support.</p>
+                        <p>Products, downloads, and support.</p>
                     </div>
                 </div>
                 <div class="db-card-body d-grid gap-2">
                     <a href="{{ route('user.services.index') }}" class="db-btn light sm"><i class="fa-solid fa-layer-group"></i> My services</a>
                     <a href="{{ route('user.digital-downloads.index') }}" class="db-btn light sm"><i class="fa-solid fa-download"></i> Digital downloads</a>
-                    <a href="{{ url('/themes') }}" class="db-btn light sm"><i class="fa-solid fa-store"></i> Browse themes</a>
+                    <a href="{{ route('frontend.products') }}" class="db-btn light sm"><i class="fa-solid fa-store"></i> Browse products</a>
                 </div>
             </div>
         </div>

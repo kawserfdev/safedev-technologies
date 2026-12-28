@@ -155,8 +155,8 @@
             <div class="db-empty">
                 <div class="db-empty-icon"><i class="fa-solid fa-layer-group"></i></div>
                 <h4>No services yet</h4>
-                <p>Subscribe to a website theme and we'll host it for you — it will appear here with all its details.</p>
-                <a href="{{ route('frontend.themes') }}" class="db-btn"><i class="fa-solid fa-store"></i> Browse themes</a>
+                <p>Subscribe to a website product and we'll host it for you — it will appear here with all its details.</p>
+                <a href="{{ route('frontend.products') }}" class="db-btn"><i class="fa-solid fa-store"></i> Browse products</a>
             </div>
         </div>
     @endif

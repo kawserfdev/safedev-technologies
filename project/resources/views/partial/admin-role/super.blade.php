@@ -33,16 +33,20 @@
 
 <li>
     <a href="#product-section" class="accordion-toggle wave-effect" data-toggle="collapse" aria-expanded="false">
-        <i class="fas fa-shopping-cart"></i>{{ __('Theme Management') }}
+        <i class="fas fa-shopping-cart"></i>{{ __('Product Management') }}
     </a>
     <ul class="collapse list-unstyled" id="product-section" data-parent="#accordion">
         <li>
-            {{-- সকল থিমের তালিকা দেখার লিঙ্ক --}}
-            <a href="{{ route('admin.products.index') }}"><span><i class="fas fa-th-large"></i> {{ __('All Themes') }}</span></a>
+            {{-- সকল প্রোডাক্টের তালিকা দেখার লিঙ্ক --}}
+            <a href="{{ route('admin.products.index') }}"><span><i class="fas fa-th-large"></i> {{ __('All Products') }}</span></a>
         </li>
         <li>
-            {{-- নতুন থিম যোগ করার লিঙ্ক --}}
-            <a href="{{ route('admin.products.create') }}"><span><i class="fas fa-plus-circle"></i> {{ __('Add New Theme') }}</span></a>
+            {{-- নতুন প্রোডাক্ট যোগ করার লিঙ্ক --}}
+            <a href="{{ route('admin.products.create') }}"><span><i class="fas fa-plus-circle"></i> {{ __('Add New Product') }}</span></a>
+        </li>
+        <li>
+            {{-- প্রোডাক্ট অর্ডার তালিকা --}}
+            <a href="{{ route('admin.product-orders.index') }}"><span><i class="fas fa-receipt"></i> {{ __('Product Orders') }}</span></a>
         </li>
     </ul>
 </li>

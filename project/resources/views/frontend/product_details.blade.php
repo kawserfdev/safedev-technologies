@@ -117,7 +117,7 @@
 @section('contents')
     @include('frontend.partials.page-banner', [
         'title' => $product->name,
-        'crumbs' => ['Themes' => route('frontend.themes')],
+        'crumbs' => ['Products' => route('frontend.products')],
         'crumb' => $product->name,
     ])
 
@@ -142,7 +142,8 @@
                         <div class="pd-gallery">
                             <img src="{{ asset_image('assets/images/products/'.$product->photo) }}"
                                  class="main-product-img"
-                                 alt="{{ $product->name }}">
+                                 alt="{{ $product->name }}"
+                                 onerror="this.onerror=null;this.src='{{ asset('assets/inqord/images/single-img-5.jpg') }}';">
                         </div>
                     </div>
 
@@ -216,7 +217,7 @@
                                             </a>
                                         @elseif($product->needsDomainAtCheckout())
                                             <button type="button"
-                                                    class="prt-btn prt-btn-size-md prt-btn-shape-rounded prt-btn-style-fill prt-btn-color-skincolor js-theme-buy"
+                                                    class="prt-btn prt-btn-size-md prt-btn-shape-rounded prt-btn-style-fill prt-btn-color-skincolor js-product-buy"
                                                     data-checkout-url="{{ route('digital-product.checkout.submit', $product) }}"
                                                     data-product-name="{{ $product->name }} — ৳ {{ number_format($product->price, 0) }}">
                                                 <i class="fas fa-shopping-cart"></i> Buy now
@@ -360,7 +361,7 @@
 
     @if($product->needsDomainAtCheckout())
     @auth
-        @include('frontend.partials.theme-buy-modal')
+        @include('frontend.partials.product-buy-modal')
     @endauth
     @endif
 @endsection

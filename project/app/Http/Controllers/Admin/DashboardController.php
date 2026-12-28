@@ -65,7 +65,7 @@ class DashboardController extends Controller
         $data['isSuper'] = (bool) Auth::guard('admin')->user()?->IsSuper();
 
         $data['stats'] = [
-            'themes'              => Product::count(),
+            'products'            => Product::count(),
             'services'            => Service::count(),
             'portfolios'          => Portfolio::count(),
             'team'                => Team::count(),
@@ -112,11 +112,11 @@ class DashboardController extends Controller
     {
         $meta = SiteVisitTracker::sources();
         $empty = [
-            'total_views'   => 0,
-            'theme_views'   => 0,
-            'sources'       => [],
-            'theme_sources' => [],
-            'source_meta'   => $meta,
+            'total_views'     => 0,
+            'product_views'   => 0,
+            'sources'         => [],
+            'product_sources' => [],
+            'source_meta'     => $meta,
         ];
 
         if (!Schema::hasTable('site_visits')) {
@@ -124,25 +124,25 @@ class DashboardController extends Controller
         }
 
         $total = (int) SiteVisit::count();
-        $themeViews = (int) SiteVisit::where('page_type', 'theme')->count();
+        $productViews = (int) SiteVisit::whereIn('page_type', ['product', 'theme'])->count();
 
         $sourceRows = SiteVisit::query()
             ->selectRaw('source, COUNT(*) as total')
             ->groupBy('source')
             ->pluck('total', 'source');
 
-        $themeSourceRows = SiteVisit::query()
-            ->where('page_type', 'theme')
+        $productSourceRows = SiteVisit::query()
+            ->whereIn('page_type', ['product', 'theme'])
             ->selectRaw('source, COUNT(*) as total')
             ->groupBy('source')
             ->pluck('total', 'source');
 
         $sources = [];
-        $themeSources = [];
+        $productSources = [];
 
         foreach ($meta as $key => $info) {
             $count = (int) ($sourceRows[$key] ?? 0);
-            $themeCount = (int) ($themeSourceRows[$key] ?? 0);
+            $productCount = (int) ($productSourceRows[$key] ?? 0);
 
             if ($count > 0) {
                 $sources[] = array_merge($info, [
@@ -152,24 +152,24 @@ class DashboardController extends Controller
                 ]);
             }
 
-            if ($themeCount > 0) {
-                $themeSources[] = array_merge($info, [
+            if ($productCount > 0) {
+                $productSources[] = array_merge($info, [
                     'key'     => $key,
-                    'count'   => $themeCount,
-                    'percent' => $themeViews > 0 ? round($themeCount / $themeViews * 100, 1) : 0,
+                    'count'   => $productCount,
+                    'percent' => $productViews > 0 ? round($productCount / $productViews * 100, 1) : 0,
                 ]);
             }
         }
 
         usort($sources, fn ($a, $b) => $b['count'] <=> $a['count']);
-        usort($themeSources, fn ($a, $b) => $b['count'] <=> $a['count']);
+        usort($productSources, fn ($a, $b) => $b['count'] <=> $a['count']);
 
         return [
-            'total_views'   => $total,
-            'theme_views'   => $themeViews,
-            'sources'       => $sources,
-            'theme_sources' => $themeSources,
-            'source_meta'   => $meta,
+            'total_views'     => $total,
+            'product_views'   => $productViews,
+            'sources'         => $sources,
+            'product_sources' => $productSources,
+            'source_meta'     => $meta,
         ];
     }
 
@@ -223,8 +223,9 @@ class DashboardController extends Controller
             $add('admin.customer.index', 'fas fa-user-friends', __('Customers'), number_format($s['customers']) . ' ' . __('total'));
             $add('admin.expense.index', 'fas fa-money-bill-wave', __('Daily Expenses'), __('Track daily costs'));
             $add('admin.report.fund', 'fas fa-chart-line', __('Fund Statement'), __('Income & expense report'));
-            $add('admin.products.index', 'fas fa-th-large', __('All Themes'), number_format($s['themes']) . ' ' . __('themes'));
-            $add('admin.products.create', 'fas fa-plus-circle', __('Add New Theme'), __('Upload a new theme'));
+            $add('admin.products.index', 'fas fa-th-large', __('All Products'), number_format($s['products']) . ' ' . __('products'));
+            $add('admin.products.create', 'fas fa-plus-circle', __('Add New Product'), __('Upload a new product'));
+            $add('admin.product-orders.index', 'fas fa-receipt', __('Product Orders'), __('Manage digital & subscription orders'));
             $add('admin.service.index', 'fas fa-tools', __('All Services'), number_format($s['services']) . ' ' . __('items'));
             $add('admin.service.create', 'fas fa-plus', __('Add New Service'));
             $add('admin.portfolio-category.index', 'fas fa-folder', __('Portfolio Categories'));
@@ -260,7 +261,7 @@ class DashboardController extends Controller
         } else {
             $add('admin.payments.index', 'fas fa-money-check-alt', __('Payments'), null, $s['pending_payments'] ?: null, 'warning');
             $add('admin.tickets.index', 'fas fa-ticket-alt', __('Support Tickets'), null, $s['pending_tickets'] ?: null, 'danger');
-            $add('admin.products.index', 'fas fa-th-large', __('All Themes'), number_format($s['themes']) . ' ' . __('themes'));
+            $add('admin.products.index', 'fas fa-th-large', __('All Products'), number_format($s['products']) . ' ' . __('products'));
         }
 
         return $links;

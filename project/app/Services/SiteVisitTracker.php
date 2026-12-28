@@ -42,8 +42,8 @@ class SiteVisitTracker
 
         if ($path === '/' || $path === '') {
             $pageType = 'home';
-        } elseif (preg_match('#^/theme/([^/]+)$#', $path, $matches)) {
-            $pageType = 'theme';
+        } elseif (preg_match('#^/product/([^/]+)$#', $path, $matches)) {
+            $pageType = 'product';
             $productId = self::resolveProductIdBySlug(urldecode($matches[1]));
         }
 
@@ -119,11 +119,11 @@ class SiteVisitTracker
         }
 
         foreach ($products as $product) {
-            $path = '/theme/' . $product->slug;
+            $paths = ['/product/' . $product->slug, '/theme/' . $product->slug];
 
             $byPath = DB::table('site_visits')
                 ->whereNull('product_id')
-                ->where('path', $path)
+                ->whereIn('path', $paths)
                 ->selectRaw('source, COUNT(*) as total')
                 ->groupBy('source')
                 ->get();

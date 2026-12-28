@@ -13,6 +13,10 @@ class PayMethodService
     /** Saved method rows of an owner (null = admin), keyed by method. */
     public function savedFor(?int $merchantId)
     {
+        if (! \Illuminate\Support\Facades\Schema::hasTable('pay_methods')) {
+            return collect();
+        }
+
         return PayMethod::query()
             ->when($merchantId, fn ($q) => $q->where('merchant_id', $merchantId), fn ($q) => $q->whereNull('merchant_id'))
             ->whereIn('method', PayMethod::typesFor($merchantId))

@@ -61,7 +61,7 @@ if ($isVercel) {
 
     $bundledHome = __DIR__ . '/../storage/app/inqord-home.json';
     $tmpHome = $tmpStorage . '/app/inqord-home.json';
-    if (is_file($bundledHome) && ! is_file($tmpHome)) {
+    if (is_file($bundledHome) && (! is_file($tmpHome) || @filemtime($bundledHome) > @filemtime($tmpHome))) {
         @copy($bundledHome, $tmpHome);
     }
 

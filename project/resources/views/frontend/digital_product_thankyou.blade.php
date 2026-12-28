@@ -130,7 +130,7 @@
                                 @else
                                     <a href="{{ route('login') }}" class="prt-btn prt-btn-size-md prt-btn-shape-rounded prt-btn-style-fill prt-btn-color-skincolor">Log in</a>
                                 @endauth
-                                <a href="{{ route('frontend.themes') }}" class="prt-btn prt-btn-size-md prt-btn-shape-rounded prt-btn-style-fill prt-btn-color-darkcolor">Browse themes</a>
+                                <a href="{{ route('frontend.products') }}" class="prt-btn prt-btn-size-md prt-btn-shape-rounded prt-btn-style-fill prt-btn-color-darkcolor">Browse products</a>
                             </div>
                         </div>
                     </div>

@@ -66,7 +66,7 @@
 
     <div class="db-hero">
         <h2><i class="fa-solid fa-cloud-arrow-down me-2"></i> Digital Download Center</h2>
-        <p>All the themes and digital products you have purchased — manage and download them in one place.</p>
+        <p>All the digital products you have purchased — manage and download them in one place.</p>
     </div>
 
     <div class="db-stats">
@@ -106,8 +106,8 @@
                 <h3><i class="fa-solid fa-receipt"></i> Your Orders</h3>
                 <p>Browse folders and download files from your paid orders.</p>
             </div>
-            <a href="{{ route('frontend.themes') }}" class="db-btn outline sm">
-                <i class="fa-solid fa-store"></i> Buy New Themes
+            <a href="{{ route('frontend.products') }}" class="db-btn outline sm">
+                <i class="fa-solid fa-store"></i> Buy New Products
             </a>
         </div>
 
@@ -288,9 +288,9 @@
             <div class="db-empty">
                 <div class="db-empty-icon"><i class="fa-solid fa-folder-open"></i></div>
                 <h4>No digital orders yet</h4>
-                <p>When you buy a premium theme, its download link will appear here.</p>
-                <a href="{{ route('frontend.themes') }}" class="db-btn">
-                    <i class="fa-solid fa-bag-shopping"></i> Browse Themes
+                <p>When you buy a digital product, its download link will appear here.</p>
+                <a href="{{ route('frontend.products') }}" class="db-btn">
+                    <i class="fa-solid fa-bag-shopping"></i> Browse Products
                 </a>
             </div>
         @endif

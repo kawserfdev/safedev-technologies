@@ -5,11 +5,11 @@
 
     @include('admin.partials.pro-hero', [
         'icon' => 'fas fa-plus-circle',
-        'title' => __('Add New Theme'),
-        'subtitle' => __('Create a new theme or digital product'),
+        'title' => __('Add New Product'),
+        'subtitle' => __('Create a new digital product or web solution'),
         'breadcrumbs' => [
             ['label' => __('Dashboard'), 'url' => route('admin.dashboard')],
-            ['label' => __('Themes'), 'url' => route('admin.products.index')],
+            ['label' => __('Products'), 'url' => route('admin.products.index')],
             ['label' => __('Add New'), 'url' => null],
         ],
     ])
@@ -29,7 +29,7 @@
 
     <div class="adm-panel">
         <div class="adm-panel__head">
-            <h3 class="adm-panel__title"><i class="fas fa-edit"></i> {{ __('Theme Details') }}</h3>
+            <h3 class="adm-panel__title"><i class="fas fa-edit"></i> {{ __('Product Details') }}</h3>
             <a href="{{ route('admin.products.index') }}" class="btn btn-dark btn-sm">{{ __('Back to List') }}</a>
         </div>
         <div class="adm-panel__body">
@@ -39,26 +39,37 @@
                         @csrf
 
                         <div class="row">
-                            <div class="col-lg-4 text-right"><h4 class="heading">{{ __('Theme Name') }} *</h4></div>
-                            <div class="col-lg-7"><input type="text" name="name" class="input-field" placeholder="যেমন: ই-কমার্স প্রো থিম" value="{{ old('name') }}" required></div>
+                            <div class="col-lg-4 text-right"><h4 class="heading">{{ __('Product Name') }} *</h4></div>
+                            <div class="col-lg-7"><input type="text" name="name" class="input-field" placeholder="যেমন: ই-কমার্স প্রো সফটওয়্যার" value="{{ old('name') }}" required></div>
                         </div>
 
                         <div class="row">
                             <div class="col-lg-4 text-right"><h4 class="heading">{{ __('Custom Slug') }}</h4></div>
                             <div class="col-lg-7">
-                                <input type="text" name="slug" class="input-field" value="{{ old('slug') }}" placeholder="e.g. ecommerce-pro-theme" maxlength="190">
-                                <small class="text-muted d-block mt-1">কাস্টম URL স্লাগ (`/theme/your-slug`)। খালি রাখলে নাম থেকে অটো তৈরি হবে।</small>
+                                <input type="text" name="slug" class="input-field" value="{{ old('slug') }}" placeholder="e.g. ecommerce-pro-software" maxlength="190">
+                                <small class="text-muted d-block mt-1">কাস্টম URL স্লাগ (<code>/product/your-slug</code>)। খালি রাখলে নাম থেকে অটো তৈরি হবে।</small>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-4 text-right"><h4 class="heading">{{ __('Visibility Status') }}</h4></div>
+                            <div class="col-lg-7">
+                                <div class="form-check mt-2">
+                                    <input class="form-check-input" type="checkbox" name="status" value="1" id="status" {{ old('status', 1) ? 'checked' : '' }}>
+                                    <label class="form-check-label font-weight-bold" for="status">{{ __('Published (visible on /products storefront)') }}</label>
+                                    <small class="text-muted d-block mt-1">আনচেক করলে প্রোডাক্টটি Hidden থাকবে এবং পাবলিক স্টোরে দেখাবে না।</small>
+                                </div>
                             </div>
                         </div>
 
                         <div class="row">
                             <div class="col-lg-4 text-right"><h4 class="heading">{{ __('Price (৳)') }} *</h4></div>
-                            <div class="col-lg-7"><input type="text" name="price" class="input-field" placeholder="৫০০০" required></div>
+                            <div class="col-lg-7"><input type="text" name="price" class="input-field" placeholder="৫০০০" value="{{ old('price') }}" required></div>
                         </div>
 
                         <div class="row">
                             <div class="col-lg-4 text-right"><h4 class="heading">{{ __('Short Description') }}</h4></div>
-                            <div class="col-lg-7"><textarea name="description" class="input-field" rows="2" placeholder="থিমের মূল ফিচারগুলো এক লাইনে লিখুন..."></textarea></div>
+                            <div class="col-lg-7"><textarea name="description" class="input-field" rows="2" placeholder="প্রোডাক্টের মূল ফিচারগুলো এক লাইনে লিখুন...">{{ old('description') }}</textarea></div>
                         </div>
 
                         <div class="row">
@@ -110,7 +121,7 @@
 
                         <div class="row">
                             <div class="col-lg-4 text-right"><h4 class="heading">{{ __('Download Filename') }}</h4></div>
-                            <div class="col-lg-7"><input type="text" name="digital_file_name" class="input-field" value="{{ old('digital_file_name') }}" placeholder="theme.zip"></div>
+                            <div class="col-lg-7"><input type="text" name="digital_file_name" class="input-field" value="{{ old('digital_file_name') }}" placeholder="product.zip"></div>
                         </div>
 
                         <div class="row">

@@ -112,8 +112,8 @@
                                 <div class="dps-license-title"><i class="fas fa-key"></i>Your license has been generated automatically</div>
                                 <div class="dps-license-domain">Domain: {{ $order->license->domain_name }}</div>
                                 <div class="dps-license-key">
-                                    <code id="themeLicenseKey">{{ $order->license->license_key }}</code>
-                                    <button type="button" class="prt-btn prt-btn-size-md prt-btn-shape-rounded prt-btn-style-fill prt-btn-color-skincolor" onclick="navigator.clipboard.writeText(document.getElementById('themeLicenseKey').textContent);this.textContent='Copied'">Copy</button>
+                                    <code id="productLicenseKey">{{ $order->license->license_key }}</code>
+                                    <button type="button" class="prt-btn prt-btn-size-md prt-btn-shape-rounded prt-btn-style-fill prt-btn-color-skincolor" onclick="navigator.clipboard.writeText(document.getElementById('productLicenseKey').textContent);this.textContent='Copied'">Copy</button>
                                 </div>
                             </div>
                         @elseif($order->isPaid() && $order->product?->requiresInstallDomain())

@@ -426,7 +426,8 @@ class CreativePayService
 
     public function isConfigured(): bool
     {
-        $adminMethods = \App\Models\PayMethod::whereNull('merchant_id')->where('enabled', true)->exists();
+        $adminMethods = \Illuminate\Support\Facades\Schema::hasTable('pay_methods')
+            && \App\Models\PayMethod::whereNull('merchant_id')->where('enabled', true)->exists();
 
         if ($this->isSmsVerifyMode()) {
             return (!empty($this->paymentMethods()) && !empty($this->getApiKey())) || $adminMethods;

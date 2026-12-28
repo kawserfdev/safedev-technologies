@@ -51,7 +51,7 @@ class CreativePayAppDashboardService
     public function gatherStats(): array
     {
         return [
-            'themes'                   => Product::count(),
+            'products'                 => Product::count(),
             'services'                 => Service::count(),
             'portfolios'               => Portfolio::count(),
             'team'                     => Team::count(),
@@ -146,8 +146,9 @@ class CreativePayAppDashboardService
             $add('admin.customer.index', 'Customers', 'Finance & POS', number_format($s['customers']) . ' total');
             $add('admin.expense.index', 'Daily Expenses', 'Finance & POS', 'Track daily costs');
             $add('admin.report.fund', 'Fund Statement', 'Finance & POS', 'Income & expense report');
-            $add('admin.products.index', 'All Themes', 'Theme Management', number_format($s['themes']) . ' themes');
-            $add('admin.products.create', 'Add New Theme', 'Theme Management', 'Upload a new theme');
+            $add('admin.products.index', 'All Products', 'Product Management', number_format($s['products']) . ' products');
+            $add('admin.products.create', 'Add New Product', 'Product Management', 'Upload a new product');
+            $add('admin.product-orders.index', 'Product Orders', 'Product Management', 'Manage product orders');
             $add('admin.service.index', 'All Services', 'Our Services', number_format($s['services']) . ' items');
             $add('admin.service.create', 'Add New Service', 'Our Services');
             $add('admin.portfolio-category.index', 'Portfolio Categories', 'Portfolio');
@@ -183,7 +184,7 @@ class CreativePayAppDashboardService
         } else {
             $add('admin.payments.index', 'Payments', 'Payments', null, $s['pending_payments'] ?: null, 'warning');
             $add('admin.tickets.index', 'Support Tickets', 'Support', null, $s['pending_tickets'] ?: null, 'danger');
-            $add('admin.products.index', 'All Themes', 'Theme Management', number_format($s['themes']) . ' themes');
+            $add('admin.products.index', 'All Products', 'Product Management', number_format($s['products']) . ' products');
         }
 
         return $links;

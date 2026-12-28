@@ -81,7 +81,7 @@
     @include('frontend.partials.page-banner', [
         'title' => 'Secure [checkout]',
         'subtitle' => 'Complete your purchase of ' . $product->name . '.',
-        'crumbs' => ['Themes' => route('frontend.themes'), $product->name => route('frontend.product.details', $product->slug)],
+        'crumbs' => ['Products' => route('frontend.products'), $product->name => route('frontend.product.details', $product->slug)],
         'crumb' => 'Checkout',
     ])
 

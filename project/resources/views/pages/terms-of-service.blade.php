@@ -69,7 +69,7 @@
                             <ul>
                                 <li><strong>"Service"</strong> means the website and all services provided by {{ $gs->title }}.</li>
                                 <li><strong>"User"</strong> means anyone who accesses or uses the Service.</li>
-                                <li><strong>"Content"</strong> means text, images, code, themes, or other materials available on the Service.</li>
+                                <li><strong>"Content"</strong> means text, images, code, digital products, or other materials available on the Service.</li>
                                 <li><strong>"Account"</strong> means your registered user account with us.</li>
                             </ul>
 
@@ -88,7 +88,7 @@
                             <div class="row g-3 mb-4">
                                 <div class="col-md-6">
                                     <div class="iq-legal-right">
-                                        <h3><i class="fas fa-palette text-primary me-2"></i>Website themes</h3>
+                                        <h3><i class="fas fa-box-open text-primary me-2"></i>Digital products &amp; software</h3>
                                         <ul class="mb-0 mt-2">
                                             <li>Licensed for use on a single domain.</li>
                                             <li>Include 6 months of support.</li>
@@ -135,9 +135,9 @@
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td>Website themes</td>
+                                            <td>Digital products &amp; software</td>
                                             <td>7 days</td>
-                                            <td>Only if the theme has not been downloaded or installed</td>
+                                            <td>Only if the product has not been downloaded or installed</td>
                                         </tr>
                                         <tr>
                                             <td>Hosting services</td>
@@ -165,7 +165,7 @@
                             </p>
                             <p class="mb-2"><strong>You may not:</strong></p>
                             <ul>
-                                <li>Resell or redistribute our themes without a license.</li>
+                                <li>Resell or redistribute our digital products without a license.</li>
                                 <li>Remove copyright notices from our products.</li>
                                 <li>Reverse engineer our software.</li>
                                 <li>Use our content without permission.</li>

@@ -17,15 +17,12 @@ return new class extends Migration
 
         Schema::create('facebook_pages', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('user_id');
+            $table->unsignedBigInteger('user_id')->index();
             $table->string('page_id')->unique();
             $table->string('page_name');
             $table->text('page_access_token');
             $table->boolean('is_connected')->default(true);
             $table->timestamps();
-            
-            // Foreign key constraint
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
         });
     }
 

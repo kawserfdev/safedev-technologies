@@ -4,17 +4,17 @@
 <div class="content-area adm-pro">
 
     @include('admin.partials.pro-hero', [
-        'icon' => 'fas fa-palette',
-        'title' => __('Theme Management'),
-        'subtitle' => __('Manage all themes and digital products'),
+        'icon' => 'fas fa-box-open',
+        'title' => __('Product Management'),
+        'subtitle' => __('Manage all digital products and web solutions'),
         'breadcrumbs' => [
             ['label' => __('Dashboard'), 'url' => route('admin.dashboard')],
-            ['label' => __('Themes'), 'url' => null],
+            ['label' => __('Products'), 'url' => null],
         ],
         'action' => [
             'type' => 'link',
             'url' => route('admin.products.create'),
-            'label' => __('Add New Theme'),
+            'label' => __('Add New Product'),
             'icon' => 'fas fa-plus',
         ],
     ])
@@ -33,11 +33,11 @@
 
     <div class="adm-panel">
         <div class="adm-panel__head">
-            <h3 class="adm-panel__title"><i class="fas fa-list"></i> {{ __('All Themes') }}</h3>
-            <div class="adm-theme-summary">
-                <span class="adm-theme-summary__item">
+            <h3 class="adm-panel__title"><i class="fas fa-list"></i> {{ __('All Products') }}</h3>
+            <div class="adm-product-summary">
+                <span class="adm-product-summary__item">
                     <i class="fas fa-eye"></i>
-                    {{ __('Total Theme Views') }}: <strong>{{ number_format($totalViews ?? 0) }}</strong>
+                    {{ __('Total Product Views') }}: <strong>{{ number_format($totalViews ?? 0) }}</strong>
                 </span>
             </div>
         </div>
@@ -49,6 +49,7 @@
                             <th>{{ __('Image') }}</th>
                             <th>{{ __('Name') }}</th>
                             <th>{{ __('Price') }}</th>
+                            <th class="text-center">{{ __('Status') }}</th>
                             <th class="text-center">{{ __('Views') }}</th>
                             <th>{{ __('Traffic Sources') }}</th>
                             <th class="text-center">{{ __('Action') }}</th>
@@ -60,7 +61,7 @@
     </div>
 </div>
 
-@include('admin.partials.theme-traffic-modal')
+@include('admin.partials.product-traffic-modal')
 
 <div class="modal fade" id="confirm-delete" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -74,7 +75,7 @@
             <div class="modal-body p-4 text-center">
                 <div class="adm-delete-icon"><i class="fas fa-trash-alt"></i></div>
                 <h5 class="font-weight-bold">{{ __('Are you sure?') }}</h5>
-                <p class="text-muted">{{ __('You are about to delete this theme. This action cannot be undone!') }}</p>
+                <p class="text-muted">{{ __('You are about to delete this product. This action cannot be undone!') }}</p>
             </div>
             <div class="modal-footer justify-content-center">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Cancel') }}</button>
@@ -94,13 +95,13 @@
     .cke_notification_warning { display: none !important; }
     .cke_button__about { display: none !important; }
 
-    .adm-theme-summary {
+    .adm-product-summary {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
     }
 
-    .adm-theme-summary__item {
+    .adm-product-summary__item {
         display: inline-flex;
         align-items: center;
         gap: 8px;
@@ -113,7 +114,7 @@
         font-weight: 600;
     }
 
-    .adm-theme-summary__item i {
+    .adm-product-summary__item i {
         color: #2563eb;
     }
 
@@ -225,6 +226,7 @@
                 { data: 'photo', name: 'photo', className: 'text-center' },
                 { data: 'name', name: 'name', className: 'font-weight-bold text-dark' },
                 { data: 'price', name: 'price', className: 'text-center' },
+                { data: 'status_badge', name: 'status', searchable: false, orderable: false, className: 'text-center' },
                 { data: 'views', name: 'views', searchable: false, orderable: false, className: 'text-center' },
                 { data: 'traffic_sources', name: 'traffic_sources', searchable: false, orderable: false },
                 { data: 'action', searchable: false, orderable: false, className: 'text-center' }
@@ -234,7 +236,7 @@
                 search: "_INPUT_",
                 searchPlaceholder: "এখানে খুঁজুন...",
                 lengthMenu: "দেখান _MENU_ টি",
-                info: "মোট _TOTAL_ টি থিমের মধ্যে _START_ থেকে _END_ পর্যন্ত দেখানো হচ্ছে",
+                info: "মোট _TOTAL_ টি প্রোডাক্টের মধ্যে _START_ থেকে _END_ পর্যন্ত দেখানো হচ্ছে",
                 paginate: {
                     first: "প্রথম",
                     last: "শেষ",
@@ -249,22 +251,22 @@
             $(this).find('#delete-form').attr('action', href);
         });
 
-        var themeTrafficModal = document.getElementById('themeTrafficModal');
-        var themeTrafficChart = null;
+        var productTrafficModal = document.getElementById('productTrafficModal');
+        var productTrafficChart = null;
         var pendingTrafficData = null;
 
         function formatNumber(n) {
             return Number(n || 0).toLocaleString();
         }
 
-        function renderThemeTrafficModal(data) {
-            if (!themeTrafficModal || !data) return;
+        function renderProductTrafficModal(data) {
+            if (!productTrafficModal || !data) return;
 
-            $('#themeTrafficTitle').html('<i class="fas fa-chart-pie mr-2"></i>' + (data.name || '{{ __("Theme") }}'));
-            $('#themeTrafficSub').text('{{ __("Traffic source breakdown for this theme page") }}');
-            $('#themeTrafficTotal').text(formatNumber(data.total));
+            $('#productTrafficTitle').html('<i class="fas fa-chart-pie mr-2"></i>' + (data.name || '{{ __("Product") }}'));
+            $('#productTrafficSub').text('{{ __("Traffic source breakdown for this product page") }}');
+            $('#productTrafficTotal').text(formatNumber(data.total));
 
-            var $content = $('#themeTrafficContent');
+            var $content = $('#productTrafficContent');
             $content.empty();
 
             if (!data.sources || !data.sources.length) {
@@ -272,7 +274,7 @@
                     '<div class="traffic-modal__empty">' +
                     '<div class="traffic-modal__empty-icon"><i class="fas fa-chart-line"></i></div>' +
                     '<div class="traffic-modal__empty-title">{{ __("No traffic data yet") }}</div>' +
-                    '<p class="traffic-modal__empty-text">{{ __("Views will appear when visitors open this theme page.") }}</p>' +
+                    '<p class="traffic-modal__empty-text">{{ __("Views will appear when visitors open this product page.") }}</p>' +
                     '</div>'
                 );
                 return;
@@ -297,7 +299,7 @@
                 '<div class="traffic-modal__layout">' +
                 '<div class="traffic-modal__chart-box">' +
                 '<div class="traffic-modal__chart-wrap">' +
-                '<canvas id="themeTrafficChart"></canvas>' +
+                '<canvas id="productTrafficChart"></canvas>' +
                 '<div class="traffic-modal__chart-center">' +
                 '<div class="traffic-modal__chart-total">' + formatNumber(data.total) + '</div>' +
                 '<div class="traffic-modal__chart-label">{{ __("Views") }}</div>' +
@@ -307,18 +309,18 @@
             );
         }
 
-        function buildThemeTrafficChart(data) {
+        function buildProductTrafficChart(data) {
             if (typeof Chart === 'undefined' || !data || !data.sources || !data.sources.length) return;
 
-            var canvas = document.getElementById('themeTrafficChart');
+            var canvas = document.getElementById('productTrafficChart');
             if (!canvas) return;
 
-            if (themeTrafficChart) {
-                themeTrafficChart.destroy();
-                themeTrafficChart = null;
+            if (productTrafficChart) {
+                productTrafficChart.destroy();
+                productTrafficChart = null;
             }
 
-            themeTrafficChart = new Chart(canvas, {
+            productTrafficChart = new Chart(canvas, {
                 type: 'doughnut',
                 data: {
                     labels: data.sources.map(function(s) { return s.label; }),
@@ -362,21 +364,21 @@
                 return;
             }
 
-            renderThemeTrafficModal(pendingTrafficData);
-            $('#themeTrafficModal').modal('show');
+            renderProductTrafficModal(pendingTrafficData);
+            $('#productTrafficModal').modal('show');
         });
 
-        $('#themeTrafficModal').on('shown.bs.modal', function() {
-            buildThemeTrafficChart(pendingTrafficData);
+        $('#productTrafficModal').on('shown.bs.modal', function() {
+            buildProductTrafficChart(pendingTrafficData);
         });
 
-        $('#themeTrafficModal').on('hidden.bs.modal', function() {
-            if (themeTrafficChart) {
-                themeTrafficChart.destroy();
-                themeTrafficChart = null;
+        $('#productTrafficModal').on('hidden.bs.modal', function() {
+            if (productTrafficChart) {
+                productTrafficChart.destroy();
+                productTrafficChart = null;
             }
             pendingTrafficData = null;
-            $('#themeTrafficContent').empty();
+            $('#productTrafficContent').empty();
         });
     });
 </script>

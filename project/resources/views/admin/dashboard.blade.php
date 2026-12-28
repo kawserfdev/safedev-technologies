@@ -950,7 +950,7 @@
             <div>
                 <h2 class="dash-traffic__title">{{ __('Traffic Sources') }}</h2>
                 <p class="dash-traffic__sub">
-                    {{ __('Theme page views') }}: <strong>{{ number_format($traffic['theme_views']) }}</strong>
+                    {{ __('Product page views') }}: <strong>{{ number_format($traffic['product_views']) }}</strong>
                 </p>
             </div>
             <button type="button" class="dash-traffic__btn" data-toggle="modal" data-target="#trafficSourceModal">
@@ -1003,15 +1003,15 @@
         </div>
         <div class="dash-stat dash-stat--purple">
             <div>
-                <div class="dash-stat__label">{{ __('Themes') }}</div>
-                <div class="dash-stat__value">{{ number_format($s['themes']) }}</div>
-                @if($traffic['theme_views'] > 0)
+                <div class="dash-stat__label">{{ __('Products') }}</div>
+                <div class="dash-stat__value">{{ number_format($s['products']) }}</div>
+                @if($traffic['product_views'] > 0)
                     <div style="font-size:0.72rem;color:#64748b;margin-top:4px;font-weight:600">
-                        <i class="fas fa-eye"></i> {{ number_format($traffic['theme_views']) }} {{ __('views') }}
+                        <i class="fas fa-eye"></i> {{ number_format($traffic['product_views']) }} {{ __('views') }}
                     </div>
                 @endif
             </div>
-            <div class="dash-stat__icon"><i class="fas fa-palette"></i></div>
+            <div class="dash-stat__icon"><i class="fas fa-box-open"></i></div>
         </div>
         <div class="dash-stat dash-stat--orange">
             <div>
@@ -1153,8 +1153,8 @@
                         <div class="traffic-modal__summary-value">{{ number_format($traffic['total_views']) }}</div>
                     </div>
                     <div class="traffic-modal__summary-item">
-                        <div class="traffic-modal__summary-label">{{ __('Theme Views') }}</div>
-                        <div class="traffic-modal__summary-value">{{ number_format($traffic['theme_views']) }}</div>
+                        <div class="traffic-modal__summary-label">{{ __('Product Views') }}</div>
+                        <div class="traffic-modal__summary-value">{{ number_format($traffic['product_views']) }}</div>
                     </div>
                 </div>
             </div>
@@ -1164,8 +1164,8 @@
                     <button type="button" class="traffic-modal__tab is-active" data-tab="all">
                         <i class="fas fa-globe"></i> {{ __('All Website') }}
                     </button>
-                    <button type="button" class="traffic-modal__tab" data-tab="theme">
-                        <i class="fas fa-palette"></i> {{ __('Theme Pages') }}
+                    <button type="button" class="traffic-modal__tab" data-tab="product">
+                        <i class="fas fa-box-open"></i> {{ __('Product Pages') }}
                     </button>
                 </div>
 
@@ -1212,21 +1212,21 @@
                         @endif
                     </div>
 
-                    {{-- Theme Traffic --}}
-                    <div class="traffic-modal__panel" data-panel="theme">
-                        @if(count($traffic['theme_sources']))
+                    {{-- Product Traffic --}}
+                    <div class="traffic-modal__panel" data-panel="product">
+                        @if(count($traffic['product_sources']))
                             <div class="traffic-modal__layout">
                                 <div class="traffic-modal__chart-box">
                                     <div class="traffic-modal__chart-wrap">
-                                        <canvas id="trafficChartTheme"></canvas>
+                                        <canvas id="trafficChartProduct"></canvas>
                                         <div class="traffic-modal__chart-center">
-                                            <div class="traffic-modal__chart-total">{{ number_format($traffic['theme_views']) }}</div>
-                                            <div class="traffic-modal__chart-label">{{ __('Theme') }}</div>
+                                            <div class="traffic-modal__chart-total">{{ number_format($traffic['product_views']) }}</div>
+                                            <div class="traffic-modal__chart-label">{{ __('Product') }}</div>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="traffic-modal__list">
-                                    @foreach($traffic['theme_sources'] as $source)
+                                    @foreach($traffic['product_sources'] as $source)
                                         <div class="traffic-modal__item">
                                             <div class="traffic-modal__item-icon" style="background:{{ $source['color'] }}">
                                                 <i class="{{ $source['icon'] }}"></i>
@@ -1247,9 +1247,9 @@
                             </div>
                         @else
                             <div class="traffic-modal__empty">
-                                <div class="traffic-modal__empty-icon"><i class="fas fa-palette"></i></div>
-                                <div class="traffic-modal__empty-title">{{ __('No theme traffic yet') }}</div>
-                                <p class="traffic-modal__empty-text">{{ __('Theme page views from social media will show here.') }}</p>
+                                <div class="traffic-modal__empty-icon"><i class="fas fa-box-open"></i></div>
+                                <div class="traffic-modal__empty-title">{{ __('No product traffic yet') }}</div>
+                                <p class="traffic-modal__empty-text">{{ __('Product page views from social media will show here.') }}</p>
                             </div>
                         @endif
                     </div>
@@ -1358,9 +1358,9 @@ document.addEventListener('DOMContentLoaded', function () {
     var trafficModal = document.getElementById('trafficSourceModal');
     if (!trafficModal || typeof Chart === 'undefined') return;
 
-    var trafficAll  = @json($traffic['sources']);
-    var trafficTheme = @json($traffic['theme_sources']);
-    var chartInstances = { all: null, theme: null };
+    var trafficAll     = @json($traffic['sources']);
+    var trafficProduct = @json($traffic['product_sources']);
+    var chartInstances = { all: null, product: null };
 
     function buildDonutChart(canvasId, sources, key) {
         var el = document.getElementById(canvasId);
@@ -1409,7 +1409,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function initTrafficCharts() {
         buildDonutChart('trafficChartAll', trafficAll, 'all');
-        buildDonutChart('trafficChartTheme', trafficTheme, 'theme');
+        buildDonutChart('trafficChartProduct', trafficProduct, 'product');
     }
 
     /* Tabs */

@@ -68,6 +68,11 @@
                 "submenu": "Custom Software Development | /service\nWeb Application Development | /service\nMobile App Development | /service\nAI & Automation Solutions | /service\nSaaS & Digital Product Development | /service\nAPI Integration & Cloud Solutions | /service"
             },
             {
+                "label": "Products",
+                "url": "/products",
+                "submenu": ""
+            },
+            {
                 "label": "Portfolio",
                 "url": "/portfolio",
                 "submenu": ""
@@ -426,7 +431,7 @@
         "col1_title": "What we build",
         "col1_links": "Custom Software Development | /service\nWeb Application Development | /service\nMobile App Development | /service\nAI & Automation Solutions | /service\nSaaS & Digital Product Development | /service\nAPI Integration & Cloud Solutions | /service",
         "col2_title": "Company",
-        "col2_links": "About Us | /about\nFree Consultation | /freeconsultant\nPortfolio | /portfolio\nPricing | /priceing\nContact Us | /contact\nBlog | /blog",
+        "col2_links": "About Us | /about\nProducts | /products\nFree Consultation | /freeconsultant\nPortfolio | /portfolio\nPricing | /priceing\nContact Us | /contact\nBlog | /blog",
         "address_title": "Headquarters & Email",
         "address": "Dhaka, Bangladesh\nhello@safedevtech.com",
         "hours_title": "Support & Hours",

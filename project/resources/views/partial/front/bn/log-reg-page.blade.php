@@ -19,7 +19,7 @@
                 <div class="auth-iq-points">
                     <div class="about-featured-icon-box-inner d-flex">
                         <div class="prt-icon-box"><i class="flaticon-check-box"></i></div>
-                        <div class="about-featured-content"><h4>Themes &amp; digital products</h4><p>Manage every purchase you own from one place.</p></div>
+                        <div class="about-featured-content"><h4>Products &amp; digital downloads</h4><p>Manage every purchase you own from one place.</p></div>
                     </div>
                     <div class="about-featured-icon-box-inner d-flex">
                         <div class="prt-icon-box"><i class="flaticon-check-box"></i></div>

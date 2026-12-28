@@ -512,11 +512,37 @@ public function checkDomain(Request $request, \App\Services\DomainWhois $whois)
         ]);
     }
 
-    public function themes()
+    public function products(Request $request)
     {
-        $products = Product::where('status', 1)->orderBy('id', 'desc')->paginate(9); 
+        $search = trim((string) $request->query('q', ''));
+        $planFilter = strtolower(trim((string) $request->query('plan', 'all')));
+        if (!in_array($planFilter, ['all', 'subscription', 'one_time'], true)) {
+            $planFilter = 'all';
+        }
+
+        $query = Product::where('status', 1);
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', '%' . $search . '%')
+                    ->orWhere('description', 'like', '%' . $search . '%')
+                    ->orWhere('slug', 'like', '%' . $search . '%');
+            });
+        }
+
+        if ($planFilter === 'subscription') {
+            $query->where('subscription_enabled', 1);
+        } elseif ($planFilter === 'one_time') {
+            $query->where(function ($q) {
+                $q->where('subscription_enabled', 0)
+                    ->orWhereNull('subscription_enabled');
+            });
+        }
+
+        $products = $query->orderBy('id', 'desc')->paginate(9)->withQueryString();
         $gs = GeneralSettings::find(1);
-        return view('frontend.themes', compact('products', 'gs'));
+
+        return view('frontend.products', compact('products', 'gs', 'search', 'planFilter'));
     }
 
     public function hostingByCategory($category)
